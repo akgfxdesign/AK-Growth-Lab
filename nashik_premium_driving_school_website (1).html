@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driving School in Nashik — Car & Two Wheeler Classes | Nashik Premium</title>
+    <meta name="description" content="RTO Approved Driving School in Nashik. Get professional car & two-wheeler training from certified instructors. Flexible timings and expert road test preparation.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeNavy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#0b0f19', // Deep dark navy blue matching dark spaces
+                        },
+                        themeOrange: {
+                            DEFAULT: '#FF7A00', // Energy Orange/Amber matching original style
+                            hover: '#E06B00',
+                            light: '#FFF5EC',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-transition {
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+        .hidden-page {
+            display: none !important;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .visible-page {
+            display: block !important;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom repeating conic-gradient checkerboard styling matching image_c17f70.jpg in Navy and Orange */
+        .theme-checkerboard-bar {
+            height: 16px;
+            background-image: repeating-conic-gradient(#0b0f19 0% 25%, #FF7A00 0% 50%);
+            background-size: 24px 16px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white text-themeNavy-950 font-sans min-h-screen flex flex-col selection:bg-themeOrange selection:text-white">
+
+    <!-- STICKY TOP HEADER (Sourced from image_c17f70.jpg layout) -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-100 text-themeNavy-950 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand (Matching Marlin brand layout from image_c17f70.jpg) -->
+                <div class="flex items-center space-x-2.5 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="bg-themeOrange p-2.5 rounded-lg shadow-sm">
+                        <!-- Custom Taxi steering logo SVG -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 12M12 2V12M12 12L18 18M12 12L6 18"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-black tracking-tight leading-none text-themeNavy-950 uppercase">NASHIK <span class="text-white bg-themeNavy-950 px-1 py-0.5 rounded">PREMIUM</span></span>
+                        <span class="block text-[9px] tracking-wider text-slate-400 uppercase font-extrabold mt-0.5">Driving Academy</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links (Verbatim copy of design header) -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 text-xs font-bold tracking-wider uppercase text-themeNavy-950">
+                    <button id="nav-home" onclick="navigateTo('home')" class="text-themeOrange hover:text-themeOrange transition-colors py-2">Home</button>
+                    <button id="nav-courses" onclick="navigateTo('courses')" class="hover:text-themeOrange transition-colors py-2">Courses</button>
+                    <button id="nav-fees" onclick="navigateTo('fees')" class="hover:text-themeOrange transition-colors py-2">Pricing</button>
+                    <button id="nav-about" onclick="navigateTo('about')" class="hover:text-themeOrange transition-colors py-2">About us</button>
+                    <button id="nav-contact" onclick="navigateTo('contact')" class="hover:text-themeOrange transition-colors py-2">Contact</button>
+                </nav>
+
+                <!-- Phone Pill matching the black capsule on image_c17f70.jpg -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="tel:+919876543210" class="bg-themeNavy-950 hover:bg-themeNavy-900 text-white px-5 py-2.5 rounded-full flex items-center space-x-2.5 transition-all text-xs font-bold tracking-wider shadow">
+                        <span class="w-2.5 h-2.5 rounded-full bg-themeOrange inline-block animate-ping"></span>
+                        <span class="text-themeOrange">+91 98765 43210</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-themeNavy-950 focus:outline-none p-2 rounded-lg hover:bg-slate-100" aria-label="Toggle Menu">
+                        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 py-4 px-4 space-y-3 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 rounded-lg text-themeOrange font-bold text-sm uppercase">Home</button>
+            <button onclick="navigateTo('courses'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 rounded-lg text-themeNavy-950 hover:bg-slate-50 font-bold text-sm uppercase">Courses</button>
+            <button onclick="navigateTo('fees'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 rounded-lg text-themeNavy-950 hover:bg-slate-50 font-bold text-sm uppercase">Pricing</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 rounded-lg text-themeNavy-950 hover:bg-slate-50 font-bold text-sm uppercase">About Us</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 rounded-lg text-themeNavy-950 hover:bg-slate-50 font-bold text-sm uppercase">Contact Us</button>
+            
+            <div class="pt-4 border-t border-slate-100 flex flex-col space-y-3">
+                <a href="tel:+919876543210" class="flex items-center justify-center space-x-3 bg-themeNavy-950 py-3 rounded-xl text-center font-bold text-themeOrange shadow-md">
+                    <span>Call: +91 98765 43210</span>
+                </a>
+                <button onclick="openDemoModal(); toggleMobileMenu()" class="w-full bg-themeOrange hover:bg-themeOrange-hover text-white py-3 rounded-xl font-bold uppercase text-xs tracking-wider">
+                    Book Free Demo Class
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- PAGE 1: HOME PAGE (LOYAL TO image_c17f70.jpg) -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-transition visible-page">
+            
+            <!-- SECTION 1: HERO SECTION -->
+            <div class="relative bg-white py-12 sm:py-20 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        
+                        <!-- Hero Left Content -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-themeNavy-950 leading-tight">
+                                Cheap & Trusted<br/>
+                                <span class="border-b-8 border-themeOrange pb-2 inline-block mt-1">Driving Academy</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-500 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                                Nashik's premium RTO-approved training academy. Get professional car & two-wheeler classes from certified specialists at direct, transparent rates.
+                            </p>
+                            
+                            <!-- Badges (App Store & Google Play indicators matching image_c17f70.jpg) -->
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                                <a href="#" onclick="openDemoModal(); return false;" class="bg-themeNavy-950 hover:bg-themeNavy-900 text-white px-6 py-3 rounded-xl flex items-center space-x-3 transition-all shadow-lg">
+                                    <svg class="w-6 h-6 text-themeOrange" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 1h-11C5.12 1 4 2.12 4 3.5v17C4 21.88 5.12 23 6.5 23h11c1.38 0 2.5-1.12 2.5-2.5v-17C20 2.12 18.88 1 17.5 1zm-5.5 20c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm6-5H6V4h12v12z"/></svg>
+                                    <div class="text-left">
+                                        <p class="text-[9px] uppercase tracking-wider text-slate-400">Download App</p>
+                                        <p class="text-xs font-bold">App Store</p>
+                                    </div>
+                                </a>
+                                <a href="#" onclick="openDemoModal(); return false;" class="bg-themeNavy-950 hover:bg-themeNavy-900 text-white px-6 py-3 rounded-xl flex items-center space-x-3 transition-all shadow-lg">
+                                    <svg class="w-6 h-6 text-themeOrange" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 .75.75v14.5a.75.75 0 0 1-.75.75H5.75a.75.75 0 0 1-.75-.75V3.25zm13.25-.75A2.25 2.25 0 0 0 16 2.5H8A2.25 2.25 0 0 0 5.75 4.75v14.5A2.25 2.25 0 0 0 8 21.5h8A2.25 2.25 0 0 0 18.25 19.25V4.75z"/></svg>
+                                    <div class="text-left">
+                                        <p class="text-[9px] uppercase tracking-wider text-slate-400">Get it on</p>
+                                        <p class="text-xs font-bold">Google Play</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right: Orange Car (Loyal format with brand color updated) -->
+                        <div class="lg:col-span-5 relative flex justify-center">
+                            <div class="relative w-full max-w-md lg:max-w-none">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-themeOrange/20 to-transparent rounded-full filter blur-2xl"></div>
+                                <!-- Pure orange/amber hatchback matching original layout structure -->
+                                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800&auto=format&fit=crop" alt="Premium Orange Car Nashik Driving Class" class="w-full h-auto object-contain relative z-10 drop-shadow-2xl rounded-2xl transform hover:scale-105 transition-transform duration-300">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: BOOKING WIDGET (DARK FORM BLOCK) -->
+            <div class="bg-themeNavy-950 text-white py-12 relative z-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- Left text block inside dark block -->
+                        <div class="lg:col-span-4 space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-widest text-themeOrange">Looking for lessons?</p>
+                            <h2 class="text-3xl sm:text-4xl font-black leading-tight text-white">Make your booking</h2>
+                            <p class="text-xs text-slate-400">Our team commits to scheduling your driving classes instantly.</p>
+                        </div>
+
+                        <!-- Right form container -->
+                        <div class="lg:col-span-8">
+                            <form onsubmit="handleDemoSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <input type="text" id="bk_name" required placeholder="Your name" class="w-full bg-slate-900 border border-slate-800 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-white outline-none transition-all">
+                                </div>
+                                <div>
+                                    <input type="email" id="bk_email" required placeholder="Email address" class="w-full bg-slate-900 border border-slate-800 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-white outline-none transition-all">
+                                </div>
+                                <div>
+                                    <select id="bk_course" required class="w-full bg-slate-900 border border-slate-800 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-white outline-none transition-all">
+                                        <option value="" disabled selected>Select Course Category</option>
+                                        <option value="Car Beginner Model">Car Beginner Manual Program</option>
+                                        <option value="Car Refresher Model">Car Refresher Highway Course</option>
+                                        <option value="Two-Wheeler Combo">Two-Wheeler Geared/Activa</option>
+                                        <option value="Licence Prep Only">Learner Licence Support</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <input type="text" id="bk_area" required placeholder="Pickup Address / Area" class="w-full bg-slate-900 border border-slate-800 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-white outline-none transition-all">
+                                </div>
+                                <div>
+                                    <input type="date" id="bk_date" required class="w-full bg-slate-900 border border-slate-800 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-white outline-none transition-all">
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <button type="submit" class="w-full bg-themeOrange hover:bg-themeOrange-hover text-white font-black py-3.5 rounded-xl uppercase text-xs tracking-wider transition-all">
+                                        Book Now
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distinct Checkerboard Separator matching image_c17f70.jpg template -->
+            <div class="theme-checkerboard-bar"></div>
+
+            <!-- SECTION 3: ABOUT US -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        
+                        <!-- Left Thumbnail Group -->
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?q=80&w=800&auto=format&fit=crop" alt="Nashik RTO Approved Instructors Row" class="w-full h-80 object-cover rounded-2xl shadow-xl">
+                            <div class="absolute -bottom-6 -right-6 bg-themeOrange text-white p-4 rounded-xl shadow-lg hidden sm:block">
+                                <p class="text-3xl font-black">10+</p>
+                                <p class="text-[10px] font-bold uppercase tracking-wider">Years of experience</p>
+                            </div>
+                        </div>
+
+                        <!-- Right About text -->
+                        <div class="space-y-6">
+                            <span class="text-xs font-bold uppercase tracking-widest text-white bg-themeNavy-950 px-3 py-1 rounded">About Us</span>
+                            <h2 class="text-3xl sm:text-4xl font-black text-themeNavy-950 tracking-tight leading-none">
+                                Transforming Everyday Nashikkars Into Expert Drivers
+                            </h2>
+                            <p class="text-sm text-slate-500 leading-relaxed font-medium">
+                                Founded in 2015, Nashik Premium Driving Academy is MH-15 RTO approved. Whether you are navigating busy College Road streets or highway lanes, our custom dual-control vehicles and patient instructors ensure an absolute stress-free learning curve.
+                            </p>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                We redefine driving lessons with transparent, highly customized fee schedules and direct documentation assistance.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orange CTA banner verbatim match with image_c17f70.jpg -->
+            <div class="bg-themeOrange py-10 relative z-10 border-t border-b border-orange-500/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none text-center md:text-left">
+                            Call our instructor to get a custom route quote.
+                        </h3>
+                        <button onclick="openDemoModal()" class="bg-themeNavy-950 hover:bg-themeNavy-900 text-white px-8 py-4 rounded-full font-bold uppercase text-xs tracking-wider transition-all shrink-0">
+                            Book Demo Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distinct Checkerboard Separator matching image_c17f70.jpg template -->
+            <div class="theme-checkerboard-bar"></div>
+
+            <!-- SECTION 4: NUMBERS SPEAK (STATS) -->
+            <div class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-black text-themeNavy-950 tracking-tight mb-12">Numbers Speak</h2>
+                    
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center items-center">
+                            <span class="text-4xl font-black text-themeNavy-950 mb-1">8700</span>
+                            <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest">KMs Driven</span>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center items-center">
+                            <span class="text-4xl font-black text-themeNavy-950 mb-1">4978</span>
+                            <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest">Trained Drivers</span>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center items-center">
+                            <span class="text-4xl font-black text-themeNavy-950 mb-1">800</span>
+                            <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest">Cars & Bikes</span>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center items-center">
+                            <span class="text-4xl font-black text-themeNavy-950 mb-1">2480</span>
+                            <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest">Happy Licenses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: CHOOSE TAXI / TRAINING VEHICLE -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-black text-themeNavy-950 tracking-tight mb-4">Choose Training Track</h2>
+                    <p class="text-sm text-slate-400 mb-10 max-w-xl mx-auto">Explore our modern RTO-aligned vehicle setups tailored specifically for young drivers.</p>
+                    
+                    <!-- Tab Headers matching image_c17f70.jpg visual filter -->
+                    <div class="flex items-center justify-center space-x-4 mb-12 border-b border-slate-100 pb-4 flex-wrap gap-y-2">
+                        <button onclick="toggleVehicleTab('hybrid')" id="vtab-hybrid" class="px-5 py-2 text-xs font-bold uppercase tracking-wider text-themeOrange border-b-2 border-themeOrange">Manual Sedan</button>
+                        <button onclick="toggleVehicleTab('town')" id="vtab-town" class="px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-themeNavy-950 transition-all">Automatic SUV</button>
+                        <button onclick="toggleVehicleTab('limo')" id="vtab-limo" class="px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-themeNavy-950 transition-all">Two Wheeler</button>
+                    </div>
+
+                    <!-- Dynamic vehicle listings based on category selected -->
+                    <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Custom rendered vehicle card dynamically loaded -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: CHECK FARES / PRICES (Verbatim orange card design) -->
+            <div class="py-20 bg-white border-t border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-black text-themeNavy-950 tracking-tight mb-12">Check Training Fares</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        <!-- Card 1 (Orange solid pricing sheet card) -->
+                        <div class="bg-themeOrange p-8 rounded-2xl text-white text-left shadow-lg relative flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-extrabold mb-6 border-b border-white/10 pb-3 uppercase tracking-wider">All standard fares</h3>
+                                <div class="space-y-4 text-xs font-bold uppercase tracking-wider text-white">
+                                    <div class="flex justify-between">
+                                        <span>Manual Car Base Plan (21 Days)</span>
+                                        <span>₹5,500</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>RTO Licensing fee support</span>
+                                        <span>₹1,200</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Hourly Simulator Prep Slot</span>
+                                        <span>₹500 / hr</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Fuel & vehicle usage</span>
+                                        <span>Included</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <button onclick="openDemoModal()" class="w-full bg-themeNavy-950 text-white hover:bg-themeNavy-900 py-3 rounded-xl font-bold uppercase text-xs tracking-wider transition-all">
+                                    Order Training Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (Orange solid pricing sheet card) -->
+                        <div class="bg-themeOrange p-8 rounded-2xl text-white text-left shadow-lg relative flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-extrabold mb-6 border-b border-white/10 pb-3 uppercase tracking-wider">Additional fares</h3>
+                                <div class="space-y-4 text-xs font-bold uppercase tracking-wider text-white">
+                                    <div class="flex justify-between">
+                                        <span>Two-Wheeler Combo add-on</span>
+                                        <span>₹3,200</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Highway Refresher (10 Days)</span>
+                                        <span>₹3,500</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Female Instructor reservation</span>
+                                        <span>₹800 / plan</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>MH-15 RTO test vehicle supply</span>
+                                        <span>Included</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <button onclick="openDemoModal()" class="w-full bg-themeNavy-950 text-white hover:bg-themeNavy-900 py-3 rounded-xl font-bold uppercase text-xs tracking-wider transition-all">
+                                    Order Training Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 7: WHY CHOOSE US -->
+            <div class="bg-themeNavy-950 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
+                    <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Why Choose Us</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Stat 1 -->
+                        <div class="flex flex-col items-center space-y-4 bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                            <span class="w-16 h-16 bg-themeOrange text-white rounded-full flex items-center justify-center text-xl font-black">✓</span>
+                            <h4 class="text-lg font-bold text-white">Safety Guaranteed</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed max-w-xs">Modified dual-control brakes ensure absolute visual safety on all routes.</p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="flex flex-col items-center space-y-4 bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                            <span class="w-16 h-16 bg-themeOrange text-white rounded-full flex items-center justify-center text-xl font-black">★</span>
+                            <h4 class="text-lg font-bold text-white">MH-15 Cleared Trainers</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed max-w-xs">Highly patient, licensed professionals with clean traffic background checks.</p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="flex flex-col items-center space-y-4 bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                            <span class="w-16 h-16 bg-themeOrange text-white rounded-full flex items-center justify-center text-xl font-black">₹</span>
+                            <h4 class="text-lg font-bold text-white">Free Quotation</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed max-w-xs">Complete transparency. Check live cost estimates before joining.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distinct Checkerboard Separator matching image_c17f70.jpg template -->
+            <div class="theme-checkerboard-bar"></div>
+
+            <!-- SECTION 8: WHAT CLIENTS HAVE TO SAY -->
+            <div class="relative py-24 text-white bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 15, 25, 0.9), rgba(11, 15, 25, 0.95)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800&auto=format&fit=crop');">
+                <div class="max-w-4xl mx-auto px-4 text-center space-y-8">
+                    <h3 class="text-2xl sm:text-3xl font-black text-white">What our Clients Have to Say</h3>
+                    
+                    <!-- Large Quotation matching image layout -->
+                    <div class="space-y-4">
+                        <p class="text-xl sm:text-2xl font-medium italic text-themeOrange leading-relaxed">
+                            "Nashik Premium Driving made my license process incredibly fast. The certified simulator training Opp KPT High School was outstanding, and the instructor was incredibly polite!"
+                        </p>
+                        <div>
+                            <p class="text-sm font-black uppercase text-white tracking-widest">Rohan Deshmukh</p>
+                            <p class="text-[10px] text-slate-400 font-bold tracking-widest mt-1">BYK College Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 9: MOBILE APP PROMO BANNER (Solid orange, Verbatim Match) -->
+            <div class="bg-themeOrange py-12 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- Left smartphone mock hand render representation -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-48 h-auto">
+                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop" alt="Smart App Training Schedule" class="w-full h-auto rounded-3xl shadow-2xl relative z-10 border-4 border-themeNavy-950">
+                            </div>
+                        </div>
+
+                        <!-- Right Banner content -->
+                        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                            <h3 class="text-3xl sm:text-4xl font-black text-white leading-none">
+                                Track Your Driving Progress<br/>With The Nashik Premium App
+                            </h3>
+                            <p class="text-sm font-semibold text-white/90 max-w-md">
+                                Securely track your hours, lock simulator times, and take simulated MH-15 mock learner tests anytime.
+                            </p>
+                            <!-- Badges -->
+                            <div class="flex items-center justify-center lg:justify-start gap-4 pt-2">
+                                <span class="bg-themeNavy-950 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider">App Store</span>
+                                <span class="bg-themeNavy-950 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider">Google Play</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 10: NEWS & UPDATES -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl sm:text-4xl font-black text-themeNavy-950 tracking-tight text-center mb-12">News & Updates</h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        <!-- Left Big Blog Column -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=800&auto=format&fit=crop" alt="Nashik Driving Academy Updates" class="w-full h-80 object-cover rounded-2xl shadow-md">
+                            <div class="space-y-3">
+                                <p class="text-xs font-bold uppercase tracking-widest text-white bg-themeOrange px-3 py-1 rounded inline-block">10 June 2026</p>
+                                <h3 class="text-2xl font-black text-themeNavy-950">Nashik Premium Academy launches digital tracking simulator dashboard</h3>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    All new students joining from College Road & Indiranagar will get complimentary tracking capabilities on their smart phones.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right List Column -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <!-- News Stack 1 -->
+                            <div class="flex items-center space-x-4 p-4 hover:bg-slate-50 rounded-xl transition-all border border-slate-100">
+                                <div class="w-20 h-20 bg-slate-250 rounded-lg shrink-0 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-white bg-themeOrange px-2 py-0.5 rounded inline-block">05 June 2026</p>
+                                    <h4 class="text-sm font-black text-themeNavy-950">Special female training slots extended till 8:00 PM</h4>
+                                </div>
+                            </div>
+                            <!-- News Stack 2 -->
+                            <div class="flex items-center space-x-4 p-4 hover:bg-slate-50 rounded-xl transition-all border border-slate-100">
+                                <div class="w-20 h-20 bg-slate-250 rounded-lg shrink-0 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-white bg-themeOrange px-2 py-0.5 rounded inline-block">01 June 2026</p>
+                                    <h4 class="text-sm font-black text-themeNavy-950">RTO updates for MH-15 automated track preparation</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 11: BECOME A DRIVER (BECOME AN INSTRUCTOR) -->
+            <div class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        
+                        <!-- Left side Image matching visual preview -->
+                        <div class="lg:col-span-5">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop" alt="Smiling Instructor Training Drivers" class="w-full h-96 object-cover rounded-2xl shadow-xl">
+                            </div>
+                        </div>
+
+                        <!-- Right Application Form block -->
+                        <div class="lg:col-span-7 bg-white p-8 rounded-2xl shadow-lg border border-slate-100 space-y-6">
+                            <h3 class="text-2xl font-black text-themeNavy-950 uppercase tracking-wide">Become a certified Instructor</h3>
+                            <p class="text-sm text-slate-500">We are hiring experienced, polite, RTO-cleared driver trainers in Nashik.</p>
+                            
+                            <form onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <input type="text" id="ins_name" required placeholder="Full name" class="w-full bg-slate-50 border border-transparent focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                    <input type="tel" id="ins_phone" required placeholder="Phone number" class="w-full bg-slate-50 border border-transparent focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <input type="text" id="ins_exp" required placeholder="Years of instruction experience" class="w-full bg-slate-50 border border-transparent focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                    <input type="text" id="ins_area" required placeholder="Preferred training area in Nashik" class="w-full bg-slate-50 border border-transparent focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                </div>
+                                <button type="submit" class="w-full bg-themeOrange hover:bg-themeOrange-hover text-white font-black py-3.5 rounded-xl uppercase text-xs tracking-wider transition-all">
+                                    Submit Application
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orange Call Bottom Banner Verbatim match with image_c17f70.jpg template -->
+            <div class="bg-themeOrange py-12 relative z-10 border-t border-b border-orange-500/10 text-center space-y-4">
+                <p class="text-xs uppercase font-extrabold tracking-widest text-white">Call now and book</p>
+                <h3 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">
+                    Our training vehicles for your next slot
+                </h3>
+                <div class="pt-2">
+                    <button onclick="openDemoModal()" class="bg-themeNavy-950 hover:bg-themeNavy-900 text-white px-8 py-3.5 rounded-full font-bold uppercase text-xs tracking-wider transition-all">
+                        Choose Your Track Now
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 2: COURSES PAGE (MATCHING PRESET THEME) -->
+        <!-- ========================================== -->
+        <section id="page-courses" class="page-transition hidden-page">
+            <div class="bg-themeNavy-950 text-white py-16 sm:py-24 relative">
+                <div class="max-w-7xl mx-auto px-4 text-center relative z-10 space-y-4">
+                    <span class="text-themeOrange text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded">RTO APPROVED PLANS</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase">
+                        Driving Courses in Nashik
+                    </h1>
+                </div>
+            </div>
+            <div class="theme-checkerboard-bar"></div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-black text-themeNavy-950">Complete Beginner Manual Car Course</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">Perfect for completely new learners. We teach basic dashboard indicators, dual-control safe stopping, and standard reverse layout alignments.</p>
+                                <ul class="text-xs font-bold space-y-2 text-themeNavy-950">
+                                    <li>✓ Duration: 21 Days module</li>
+                                    <li>✓ Batch Timings: 6:00 AM to 9:00 PM slots</li>
+                                    <li>✓ RTO Learner & Permanent test support</li>
+                                </ul>
+                            </div>
+                            <button onclick="openDemoModal()" class="w-full bg-themeOrange text-white hover:bg-themeOrange-hover font-black py-3 rounded-xl uppercase text-xs tracking-wider mt-6">Book Manual Course</button>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-black text-themeNavy-950">Car Refresher & Highway Prep Course</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">For people with basic steering knowledge who want to build high-speed highway maneuvering confidence near Dwarka or bypass points.</p>
+                                <ul class="text-xs font-bold space-y-2 text-themeNavy-950">
+                                    <li>✓ Duration: 10 Days module</li>
+                                    <li>✓ Batch Timings: High density traffic slots</li>
+                                    <li>✓ Focus on blind spot awareness</li>
+                                </ul>
+                            </div>
+                            <button onclick="openDemoModal()" class="w-full bg-themeOrange text-white hover:bg-themeOrange-hover font-black py-3 rounded-xl uppercase text-xs tracking-wider mt-6">Book Refresher Course</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 3: FEES PAGE -->
+        <!-- ========================================== -->
+        <section id="page-fees" class="page-transition hidden-page">
+            <div class="bg-themeNavy-950 text-white py-16 sm:py-24 relative">
+                <div class="max-w-7xl mx-auto px-4 text-center relative z-10 space-y-4">
+                    <span class="text-themeOrange text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded">COMMITTED VALUES</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase">
+                        Driving Class Fees in Nashik
+                    </h1>
+                </div>
+            </div>
+            <div class="theme-checkerboard-bar"></div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-4xl mx-auto px-4">
+                    <!-- Pricing Widget Box with interactive calculations -->
+                    <div class="bg-themeNavy-950 text-white p-8 rounded-3xl space-y-6 shadow-xl">
+                        <h3 class="text-lg font-black uppercase tracking-wider text-themeOrange">Custom Cost Configurator</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Select vehicle type</label>
+                                <select id="fee_calc_course" onchange="calculateLiveFees()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white outline-none">
+                                    <option value="5500">Manual Car Hatchback — ₹5,500</option>
+                                    <option value="6900">Automatic Premium Sedan — ₹6,900</option>
+                                    <option value="3200">Two Wheeler (Geared/Scooter) — ₹3,200</option>
+                                    <option value="8000">Car + Two-Wheeler Combo — ₹8,000</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <label class="flex items-center space-x-2 text-xs font-bold text-slate-300 cursor-pointer">
+                                    <input type="checkbox" id="fee_calc_license" onchange="calculateLiveFees()" class="w-4 h-4 rounded accent-themeOrange bg-slate-900">
+                                    <span>Add MH-15 RTO Paperwork support (+ ₹1,200)</span>
+                                </label>
+                            </div>
+                            <div class="border-t border-slate-800 pt-6 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Estimated Cost</p>
+                                    <p class="text-3xl font-black text-themeOrange">₹<span id="fee_calc_price">5,500</span></p>
+                                </div>
+                                <button onclick="openDemoModal()" class="bg-themeOrange hover:bg-themeOrange-hover text-white px-6 py-3 rounded-xl font-bold uppercase text-xs tracking-widest">
+                                    Book Instantly
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 4: ABOUT PAGE -->
+        <!-- ========================================== -->
+        <section id="page-about" class="page-transition hidden-page">
+            <div class="bg-themeNavy-950 text-white py-16 sm:py-24 relative">
+                <div class="max-w-7xl mx-auto px-4 text-center relative z-10 space-y-4">
+                    <span class="text-themeOrange text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded">ABOUT US</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase">
+                        Our Story & Credentials
+                    </h1>
+                </div>
+            </div>
+            <div class="theme-checkerboard-bar"></div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-4xl mx-auto px-4 space-y-8 text-sm text-slate-500 leading-relaxed">
+                    <p>
+                        Established in <strong class="text-themeNavy-950">2015</strong> on College Road, Nashik Premium Driving Academy started with three secondary brake-modified vehicles and a dream to deliver safe, top-tier instructional experiences.
+                    </p>
+                    <p>
+                        Our mission has always been to build defensive skills and confidence instead of simple track passing routines. We assist our clients closely with slot scheduling and automated test practices.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 5: CONTACT PAGE -->
+        <!-- ========================================== -->
+        <section id="page-contact" class="page-transition hidden-page">
+            <div class="bg-themeNavy-950 text-white py-16 sm:py-24 relative">
+                <div class="max-w-7xl mx-auto px-4 text-center relative z-10 space-y-4">
+                    <span class="text-themeOrange text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded">DIRECT TOUCHPOINTS</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase">
+                        Get In Touch With Us
+                    </h1>
+                </div>
+            </div>
+            <div class="theme-checkerboard-bar"></div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        
+                        <!-- Contact Parameters -->
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-black text-themeNavy-950">Contact Office</h3>
+                            <p class="text-sm text-slate-550">Visit our administrative center on College Road for registrations and simulators.</p>
+                            
+                            <div class="space-y-4 text-xs font-bold uppercase tracking-wider text-themeNavy-950">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-themeOrange text-lg">📍</span>
+                                    <span>Shop 12, Landmark Arcade, Opposite KPT High School, College Road, Nashik - 422005</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-themeOrange text-lg">📞</span>
+                                    <a href="tel:+919876543210" class="underline">+91 98765 43210</a>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-themeOrange text-lg">✉</span>
+                                    <span>contact@nashikpremiumdriving.in</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Inquiry Form -->
+                        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-6">
+                            <h3 class="text-xl font-black text-themeNavy-950 uppercase tracking-wider">Quick Inquiry</h3>
+                            <form onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                                <input type="text" id="cnt_name" required placeholder="Full name" class="w-full bg-white border border-slate-200 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                <input type="tel" id="cnt_phone" required placeholder="Phone number" class="w-full bg-white border border-slate-200 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                <select id="cnt_course" required class="w-full bg-white border border-slate-200 focus:border-themeOrange rounded-xl px-4 py-3.5 text-xs text-themeNavy-950 outline-none transition-all">
+                                    <option value="" disabled selected>Select Course Category</option>
+                                    <option value="Car Course">Car Driving Program</option>
+                                    <option value="Two Wheeler">Two-Wheeler classes</option>
+                                </select>
+                                <button type="submit" class="w-full bg-themeOrange hover:bg-themeOrange-hover text-white font-black py-3 rounded-xl uppercase text-xs tracking-wider transition-all">Submit Inquiry</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH COMPLETE NAP DETAILS -->
+    <footer class="bg-themeNavy-950 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Col 1: About Brand -->
+                <div class="space-y-4">
+                    <span class="block text-xl font-extrabold tracking-tight text-white">NASHIK <span class="text-themeOrange">PREMIUM</span></span>
+                    <span class="block text-[10px] tracking-widest text-slate-400 uppercase font-bold">Driving Academy</span>
+                    <p class="text-xs text-slate-400 leading-relaxed pt-2">
+                        Nashik's premium dual-control driver instruction center. Transforming young Nashikkars into ultra-confident, secure defensive drivers on College Road, Gangapur Road, and beyond.
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="space-y-4">
+                    <h5 class="text-sm font-black uppercase tracking-widest text-slate-300">Quick Links</h5>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li><button onclick="navigateTo('home')" class="hover:text-themeOrange transition-colors">Home Page</button></li>
+                        <li><button onclick="navigateTo('courses')" class="hover:text-themeOrange transition-colors">Driving Courses</button></li>
+                        <li><button onclick="navigateTo('fees')" class="hover:text-themeOrange transition-colors">Pricing & Plans</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-themeOrange transition-colors">Our Story & Team</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-themeOrange transition-colors">Contact Support</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: RTO Track Details -->
+                <div class="space-y-4">
+                    <h5 class="text-sm font-black uppercase tracking-widest text-slate-300">Nashik RTO Info</h5>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li>RTO Code: <span class="text-white font-semibold">MH-15</span></li>
+                        <li>Testing Tracks: IDTR Nashik</li>
+                        <li>Support for: Geared / Non-Geared</li>
+                        <li>Permanent License Slot Booking</li>
+                        <li>Address: Panchavati, Nashik</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: NAP Details -->
+                <div class="space-y-4">
+                    <h5 class="text-sm font-black uppercase tracking-widest text-slate-300">Our Contact Info (NAP)</h5>
+                    <ul class="space-y-3 text-xs text-slate-400">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-themeOrange font-bold">Name:</span>
+                            <span class="text-slate-300 font-semibold">Nashik Premium Driving Academy</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-themeOrange font-bold">Address:</span>
+                            <span class="text-slate-300 leading-relaxed">Shop 12, Landmark Arcade, Opposite KPT High School, College Road, Nashik, MH - 422005</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-themeOrange font-bold">Phone:</span>
+                            <a href="tel:+919876543210" class="text-white hover:text-themeOrange font-bold underline transition-colors">+91 98765 43210</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 Nashik Premium Driving Academy. All Rights Reserved. Designed for modern Nashikkars.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PERSISTENT FLOATING WHATSAPP BUTTON (Bottom Right) -->
+    <a href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20enroll%20in%20Nashik%20Premium%20Driving%20School." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4.5 rounded-full shadow-2xl flex items-center justify-center transform hover:scale-110 transition-all shadow-emerald-500/30 w-16 h-16" aria-label="Chat on WhatsApp">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.335 4.963L2 22l5.233-1.371a9.944 9.944 0 0 0 4.773 1.226h.005c5.504 0 9.989-4.478 9.99-9.985C22.007 6.478 17.519 2 12.012 2zm5.727 14.152c-.254.71-1.472 1.383-2.022 1.44-.498.051-1.15.094-3.327-.807-2.784-1.152-4.582-3.98-4.721-4.167-.14-.187-1.111-1.476-1.111-2.812 0-1.337.7-1.993.948-2.261.248-.269.544-.336.726-.336.182 0 .363.001.521.008.163.007.385-.062.602.464.223.541.764 1.86.83 1.995.067.135.111.291.02.472-.09.182-.136.291-.271.447-.136.155-.285.346-.407.464-.136.13-.278.271-.12.541.158.269.7 1.139 1.5 1.854.912.813 1.681 1.066 1.921 1.185.241.119.382.1.523-.064.141-.165.61-.71.774-.954.164-.244.328-.204.554-.12.227.085 1.442.68 1.691.805.25.125.416.187.478.294.063.107.063.619-.191 1.329z"/>
+        </svg>
+    </a>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE "BOOK FREE DEMO" MODAL DIALOG -->
+    <!-- ========================================== -->
+    <div id="demoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-themeNavy-950/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-lg bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300">
+            <!-- Modal Header banner decoration -->
+            <div class="bg-themeNavy-950 text-white p-6 relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-themeOrange/10 via-transparent to-transparent"></div>
+                <h3 class="text-xl font-extrabold tracking-tight">Book Free Demo Class</h3>
+                <p class="text-xs text-slate-300 mt-1">Take your first safety check drive with our premium instructors completely for free!</p>
+                <button onclick="closeDemoModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white font-bold p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Content Form -->
+            <form id="modalForm" onsubmit="handleDemoSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name *</label>
+                    <input type="text" id="modal_name" required placeholder="Enter your full name" class="w-full bg-slate-50 border border-slate-200 focus:border-themeOrange focus:ring-1 focus:ring-themeOrange rounded-xl px-4 py-3 text-sm text-themeNavy-950 outline-none transition-all">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number *</label>
+                        <input type="tel" id="modal_phone" required placeholder="Enter mobile" class="w-full bg-slate-50 border border-slate-200 focus:border-themeOrange focus:ring-1 focus:ring-themeOrange rounded-xl px-4 py-3 text-sm text-themeNavy-950 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nashik Area *</label>
+                        <input type="text" id="modal_area" required placeholder="e.g. College Road" class="w-full bg-slate-50 border border-slate-200 focus:border-themeOrange focus:ring-1 focus:ring-themeOrange rounded-xl px-4 py-3 text-sm text-themeNavy-950 outline-none transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Preferred Vehicle Track</label>
+                    <select id="modal_track" required class="w-full bg-slate-50 border border-slate-200 focus:border-themeOrange focus:ring-1 focus:ring-themeOrange rounded-xl px-4 py-3 text-sm text-themeNavy-950 outline-none transition-all">
+                        <option value="Four-Wheeler Manual">Four-Wheeler Manual (Hatchback/Sedan)</option>
+                        <option value="Four-Wheeler Automatic">Four-Wheeler Automatic SUV</option>
+                        <option value="Two-Wheeler Activa/Scooter">Two-Wheeler Scooter (Gearless)</option>
+                        <option value="Two-Wheeler Motorbike">Two-Wheeler Motorbike (Geared)</option>
+                    </select>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-themeOrange hover:bg-themeOrange-hover text-white font-extrabold py-3.5 rounded-xl tracking-wide text-sm transition-all shadow-lg shadow-themeOrange/20">
+                        Confirm Demo Booking Slot
+                    </button>
+                    <p class="text-[10px] text-center text-slate-400 mt-2.5">
+                        By submitting, you agree to receive a phone call from our coordinator under 10 minutes.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE SUCCESS ALERTS MODAL overlay -->
+    <!-- ========================================== -->
+    <div id="successOverlay" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-themeNavy-950/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="w-full max-w-sm bg-white rounded-3xl p-8 border border-slate-100 text-center shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h4 class="text-xl font-extrabold text-themeNavy-950">Thank You, Nashikkar!</h4>
+            <p id="successMessage" class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Your request has been successfully captured. Our team will verify schedules and call you within 10 minutes to assign your demo vehicle slots!
+            </p>
+            <button onclick="closeSuccessOverlay()" class="mt-6 w-full bg-themeNavy-950 hover:bg-themeNavy-900 text-white font-bold py-3 rounded-xl text-sm transition-all">
+                Got It, Thank You!
+            </button>
+        </div>
+    </div>
+
+    <!-- CLIENT SIDE INTERACTION LOGIC & SPA ROUTER -->
+    <script>
+        // Preset course vehicle list matching design tabs
+        const vehicleData = {
+            hybrid: [
+                {
+                    img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=400&auto=format&fit=crop",
+                    model: "Premium Manual Hatchback",
+                    price: "₹5,500 Base Plan",
+                    desc: "Easy gears clutch training specifically mapped for congested layout areas of College Road."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1508962914676-134849a727f0?q=80&w=400&auto=format&fit=crop",
+                    model: "Premium Manual Sedan",
+                    price: "₹6,000 Base Plan",
+                    desc: "Perfect sedan handling, standard reverse layout parallel checks."
+                }
+            ],
+            town: [
+                {
+                    img: "https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=400&auto=format&fit=crop",
+                    model: "Automatic SUV Model",
+                    price: "₹6,900 Premium SUV Plan",
+                    desc: "High density sensor dashboard controls, perfect hill start assist configurations."
+                }
+            ],
+            limo: [
+                {
+                    img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=400&auto=format&fit=crop",
+                    model: "Scooter Activa Track",
+                    price: "₹3,200 Balanced Track",
+                    desc: "Perfect figure-8 balancing, safe braking methodologies."
+                }
+            ]
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initializing default vehicle grid tab
+            toggleVehicleTab('hybrid');
+        });
+
+        function toggleVehicleTab(tabKey) {
+            // Update active tab styles
+            const tabs = ['hybrid', 'town', 'limo'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`vtab-${t}`);
+                if (el) {
+                    if (t === tabKey) {
+                        el.className = "px-5 py-2 text-xs font-bold uppercase tracking-wider text-themeOrange border-b-2 border-themeOrange";
+                    } else {
+                        el.className = "px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-themeNavy-950 transition-all";
+                    }
+                }
+            });
+
+            // Populate cards inside the grid
+            const grid = document.getElementById('vehicle-grid');
+            if (!grid) return;
+            
+            const selectedList = vehicleData[tabKey] || [];
+            grid.innerHTML = '';
+            
+            selectedList.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-100 rounded-2xl p-6 text-left shadow-sm hover:shadow-md transition-all flex flex-col justify-between items-stretch";
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <img src="${item.img}" alt="${item.model}" class="w-full h-44 object-cover rounded-xl shadow-inner mb-4">
+                        <h4 class="text-lg font-black text-themeNavy-950">${item.model}</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-50 mt-4 flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-white bg-themeOrange px-2.5 py-1 rounded">${item.price}</span>
+                        <button onclick="openDemoModal()" class="bg-themeOrange hover:bg-themeOrange-hover text-white font-extrabold px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider transition-all">Book</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function calculateLiveFees() {
+            const courseVal = parseInt(document.getElementById('fee_calc_course').value || 0);
+            const licenseVal = document.getElementById('fee_calc_license').checked ? 1200 : 0;
+            const total = courseVal + licenseVal;
+            
+            const priceSpan = document.getElementById('fee_calc_price');
+            if (priceSpan) {
+                priceSpan.innerText = total.toLocaleString('en-IN');
+            }
+        }
+
+        function navigateTo(pageId) {
+            const pages = ['home', 'courses', 'fees', 'about', 'contact'];
+            
+            pages.forEach(p => {
+                const navBtn = document.getElementById(`nav-${p}`);
+                const pageSection = document.getElementById(`page-${p}`);
+                
+                if (p === pageId) {
+                    if (pageSection) {
+                        pageSection.classList.remove('hidden-page');
+                        pageSection.classList.add('visible-page');
+                    }
+                    if (navBtn) {
+                        navBtn.className = "text-themeOrange hover:text-themeOrange transition-colors py-2 border-b-2 border-themeOrange";
+                    }
+                } else {
+                    if (pageSection) {
+                        pageSection.classList.add('hidden-page');
+                        pageSection.classList.remove('visible-page');
+                    }
+                    if (navBtn) {
+                        navBtn.className = "text-themeNavy-950 hover:text-themeOrange transition-colors py-2";
+                    }
+                }
+            });
+
+            // Update Dynamic page header keywords based on navigation state
+            if (pageMetadata[pageId]) {
+                document.title = pageMetadata[pageId].title;
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) {
+                    metaDesc.setAttribute('content', pageMetadata[pageId].description);
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        function openDemoModal() {
+            const modal = document.getElementById('demoModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeDemoModal() {
+            const modal = document.getElementById('demoModal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function triggerSuccessNotification(message) {
+            const overlay = document.getElementById('successOverlay');
+            const messageElement = document.getElementById('successMessage');
+            if (message) {
+                messageElement.innerText = message;
+            }
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeSuccessOverlay() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('opacity-0');
+            overlay.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+
+        function handleDemoSubmit(event) {
+            event.preventDefault();
+            closeDemoModal();
+            const name = document.getElementById('bk_name')?.value || "Learner";
+            const successMsg = `Apla highly specialized support desk is verifying schedules for ${name}. We will call you within 10 minutes to activate your free demo!`;
+            triggerSuccessNotification(successMsg);
+        }
+
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('cnt_name')?.value || "Nashikkar";
+            const successMsg = `Namaskar ${name}! Thank you for choosing Nashik Premium. We have registered your parameters. Our expert coordinator is assigning your slot!`;
+            triggerSuccessNotification(successMsg);
+        }
+
+        // Pages Metadata for Dynamic SEO Updates
+        const pageMetadata = {
+            'home': {
+                title: "Driving School in Nashik — Car & Two Wheeler Classes | Nashik Premium",
+                description: "RTO Approved Driving School in Nashik. Get professional car & two-wheeler training from certified instructors. Flexible timings and expert road test preparation."
+            },
+            'courses': {
+                title: "Driving Courses in Nashik — Hatchbacks, SUVs & Bikes | Nashik Premium",
+                description: "Choose customized driving courses on College Road and Gangapur Road. Learn geared and gearless cars and bikes with safety dual control simulators."
+            },
+            'fees': {
+                title: "Driving Class Fees in Nashik — Cheap Transparent Rates | Nashik Premium",
+                description: "Affordable driving class fee structure in Nashik. No hidden charges. 0% Interest installment plans. Special college discounts with MH-15 RTO support."
+            },
+            'about': {
+                title: "About Us — Best RTO Approved School in Nashik | Nashik Premium",
+                description: "Pioneering premium driving instruction on College Road Nashik since 2015. Certified instructors, patient curriculum, and dedicated female trainers."
+            },
+            'contact': {
+                title: "Contact Us — Driving School Office near College Road | Nashik Premium",
+                description: "Reach our desk directly. Call +91 98765 43210 or visit our administrative simulator office on College Road, Nashik. Fast enrollment booking."
+            }
+        };
+    </script>
+</body>
+</html>

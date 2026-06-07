@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveSkill | Elite Driving School</title>
+  
+  <!-- Plus Jakarta Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#111625',
+            accentYellow: '#FFF200',
+            accentYellowHover: '#E6D900',
+            softGray: '#F8F9FA',
+            borderGray: '#E5E7EB',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            premium: '0 10px 30px rgba(17, 22, 37, 0.05)',
+            premiumHover: '0 20px 40px rgba(17, 22, 37, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium card scaling transition */
+    .hover-card-trigger {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-card-trigger:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    /* Utility style to hide scrollbar but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-charcoal font-sans antialiased overflow-x-hidden">
+
+  <!-- ============================================ -->
+  <!-- A. HEADER & NAVIGATION                       -->
+  <!-- ============================================ -->
+  
+  <!-- Top Utility Bar -->
+  <div class="bg-[#FFF200] text-charcoal text-xs md:text-sm py-2.5 px-4 sm:px-6 lg:px-8 border-b border-black/10 font-medium">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex flex-wrap justify-center sm:justify-start items-center gap-4 sm:gap-6">
+        <span class="flex items-center gap-1.5">
+          <!-- Clock Icon -->
+          <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Mon - Sun: 8:00 - 21:00
+        </span>
+        <span class="flex items-center gap-1.5">
+          <!-- Envelope Icon -->
+          <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          info@driveskill.com
+        </span>
+        <span class="hidden lg:flex items-center gap-1.5">
+          <!-- Location Icon -->
+          <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          Stantons Street 234 - CA
+        </span>
+      </div>
+      
+      <!-- Social Media Vector Icons -->
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-black transition-colors" aria-label="Facebook">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        </a>
+        <a href="#" class="hover:text-black transition-colors" aria-label="Twitter">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" class="hover:text-black transition-colors" aria-label="Instagram">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header id="navbar" class="sticky top-0 z-50 bg-white border-b border-borderGray transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 bg-[#111625] text-[#FFF200] rounded-full flex items-center justify-center transition-transform group-hover:rotate-12 duration-300">
+            <!-- Steering Wheel SVG -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v7M2 12h7M15 12h7M12 15v7"/>
+            </svg>
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-charcoal">
+            Drive<span class="text-charcoal/70 font-semibold">Skill</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8 lg:space-x-10 items-center">
+          <a href="#hero" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">Home</a>
+          <a href="#about" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">About Us</a>
+          <a href="#courses" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">Courses</a>
+          <a href="#pricing" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">Pricing</a>
+          <a href="#instructors" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">Our Team</a>
+          <a href="#testimonials" class="text-sm font-semibold text-charcoal hover:text-charcoal/75 transition-colors">Testimonials</a>
+        </nav>
+
+        <!-- Right Side Quick Contact Button -->
+        <div class="hidden lg:flex items-center gap-6">
+          <button onclick="openBookingModal('General')" class="bg-charcoal hover:bg-charcoal/90 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 text-sm">
+            Book Lesson
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-charcoal hover:bg-softGray focus:outline-none" aria-label="Toggle Navigation">
+          <svg id="hamburger-icon" class="w-6 h-6 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-borderGray px-4 py-4 space-y-3 shadow-lg">
+      <a href="#hero" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">Home</a>
+      <a href="#about" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">About Us</a>
+      <a href="#courses" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">Courses</a>
+      <a href="#pricing" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">Pricing</a>
+      <a href="#instructors" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">Our Team</a>
+      <a href="#testimonials" class="block py-2 px-3 text-base font-semibold rounded-md text-charcoal hover:bg-softGray">Testimonials</a>
+      <button onclick="openBookingModal('General Mobile')" class="w-full text-center bg-charcoal hover:bg-charcoal/90 text-white font-bold py-3 rounded-lg mt-3 text-sm transition-colors duration-200">
+        Book Lesson
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- B. HERO SECTION (ASYMMETRIC SPLIT)           -->
+  <!-- ============================================ -->
+  <section id="hero" class="relative bg-white pt-10 pb-24 md:py-28 lg:py-36 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-6 flex flex-col items-start">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF200]/20 text-charcoal font-bold text-xs uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#111625] animate-ping"></span>
+            #1 Rated Driving School in California
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111625] leading-tight mb-6">
+            Master Skills.<br>
+            <span class="relative inline-block px-1 z-10">
+              <span class="relative z-10 text-charcoal">Drive Safely.</span>
+              <span class="absolute bottom-1 left-0 right-0 h-4 bg-[#FFF200] -z-10 transform -rotate-1"></span>
+            </span>
+          </h1>
+          
+          <p class="text-lg text-charcoal/80 leading-relaxed mb-8 max-w-xl">
+            Learn defensive driving techniques, conquer highway anxieties, and acquire your driver's license on the very first try with customized, step-by-step coaching tailored exactly to your pace.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <button onclick="openBookingModal('Hero Get Started')" class="bg-[#FFF200] hover:bg-accentYellowHover text-[#111625] font-extrabold py-4 px-8 rounded-lg text-base shadow-lg transition-all hover:shadow-xl duration-200 text-center">
+              Get Started Now
+            </button>
+            <a href="#courses" class="inline-flex items-center justify-center gap-2 border-2 border-charcoal hover:bg-charcoal hover:text-white text-charcoal font-bold py-3.5 px-8 rounded-lg text-base transition-colors duration-200 text-center">
+              Explore Programs
+            </a>
+          </div>
+
+          <!-- Rating badge -->
+          <div class="mt-8 flex items-center gap-3">
+            <div class="flex text-amber-400">
+              <!-- Star SVGs -->
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <span class="text-sm font-semibold text-charcoal/90">Rated 4.9/5 by 3,400+ students</span>
+          </div>
+        </div>
+        
+        <!-- Right Media Column -->
+        <div class="lg:col-span-6 relative flex items-center justify-center">
+          
+          <!-- Organic background shape behind image -->
+          <div class="absolute -top-6 -left-6 w-72 h-72 md:w-96 md:h-96 bg-[#FFF200]/35 rounded-full filter blur-3xl opacity-60 -z-10 animate-pulse"></div>
+          <div class="absolute -bottom-8 -right-8 w-60 h-60 md:w-80 md:h-80 bg-charcoal/5 rounded-full filter blur-2xl -z-10"></div>
+          
+          <!-- Image Frame with elegant custom border -->
+          <div class="relative bg-white p-4 rounded-3xl shadow-xl border border-borderGray overflow-hidden z-10 w-full max-w-lg">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" 
+                 alt="Smiling instructor explaining driving principles to learner student inside car" 
+                 class="w-full h-[320px] sm:h-[400px] object-cover rounded-2xl">
+            
+            <!-- Quick badge overlays -->
+            <div class="absolute bottom-8 left-8 bg-charcoal text-white py-2 px-4 rounded-lg flex items-center gap-2 text-xs font-bold shadow-lg">
+              <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
+              98% Passing Rate
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Floating Highlight Cards (Sits layered on hero edge) -->
+      <div class="mt-20 lg:mt-24 grid grid-cols-1 md:grid-cols-3 gap-6 relative z-20">
+        
+        <!-- Card 1 -->
+        <div class="bg-white p-8 rounded-xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="w-12 h-12 rounded-lg bg-[#FFF200]/20 text-charcoal flex items-center justify-center mb-6">
+            <!-- Steering Wheel Variant Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-charcoal mb-3">Complete Training</h3>
+          <p class="text-charcoal/70 text-sm leading-relaxed">
+            Our structured step-by-step curriculum fully prepares you for everything from crucial safety theory laws to demanding practical road exams.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-8 rounded-xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="w-12 h-12 rounded-lg bg-[#FFF200]/20 text-charcoal flex items-center justify-center mb-6">
+            <!-- Shield/Safety Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-charcoal mb-3">Safety Focused</h3>
+          <p class="text-charcoal/70 text-sm leading-relaxed">
+            Safety is our ultimate priority. We leverage dual-control simulator cars and practice defensive hazard awareness methods strictly.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-8 rounded-xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="w-12 h-12 rounded-lg bg-[#FFF200]/20 text-charcoal flex items-center justify-center mb-6">
+            <!-- Calendar Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-charcoal mb-3">Flexible Scheduling</h3>
+          <p class="text-charcoal/70 text-sm leading-relaxed">
+            Fit driving sessions comfortably around your busy life. Book on weekends, early mornings, or evenings directly via our custom portal.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- C. VALUE PROPOSITION SECTION (ABOUT)         -->
+  <!-- ============================================ -->
+  <section id="about" class="py-24 lg:py-32 bg-softGray border-y border-borderGray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left Text Area -->
+        <div class="lg:col-span-6">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-[#111625] bg-[#FFF200]/30 px-3.5 py-1.5 rounded-full inline-block mb-4">
+            Get Your License
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111625] leading-tight mb-6">
+            Our Goal Is To <span class="relative inline-block px-2 py-0.5"><span class="absolute inset-0 bg-[#FFF200] transform -skew-x-6"></span><span class="relative z-10">Guide You</span></span> Towards Getting Your Driver's License
+          </h2>
+          <p class="text-charcoal/80 leading-relaxed text-base mb-8">
+            We don't just teach you the minimum required rules to scrape by the test. We focus on transforming you into a highly confident, aware, and prepared driver capable of tackling dangerous road situations.
+          </p>
+          
+          <!-- Two-column bullet features -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#FFF200] text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-charcoal" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Achieve Your Goal</h4>
+                <p class="text-xs text-charcoal/60 mt-1">First-time pass rate surpassing 98% with targeted test simulations.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#FFF200] text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-charcoal" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Hands-On Training</h4>
+                <p class="text-xs text-charcoal/60 mt-1">Real-world practice inside highly secure modern passenger cars.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#FFF200] text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-charcoal" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Defensive Driving</h4>
+                <p class="text-xs text-charcoal/60 mt-1">Proactive driving drills emphasizing preventative safety habits.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#FFF200] text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-charcoal" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Elite Instructors</h4>
+                <p class="text-xs text-charcoal/60 mt-1">State-certified, immensely patient, and background-checked mentors.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary CTA -->
+          <button onclick="openBookingModal('About Learn')" class="inline-flex items-center gap-2 bg-charcoal hover:bg-[#FFF200] hover:text-charcoal text-white font-extrabold py-3.5 px-8 rounded-lg text-sm transition-all duration-300">
+            Start Learning
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </button>
+        </div>
+        
+        <!-- Right Media Area with dashed vector circle and masking -->
+        <div class="lg:col-span-6 flex justify-center relative">
+          <!-- Dashed outline circle graphic -->
+          <div class="absolute inset-0 m-auto w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full border-2 border-dashed border-charcoal/25 animate-[spin_100s_linear_infinite] -z-10"></div>
+          
+          <!-- Masked Circular Container -->
+          <div class="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full overflow-hidden border-8 border-white shadow-xl relative z-10 bg-white">
+            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=600&auto=format&fit=crop" 
+                 alt="Female student smiling cheerfully while driving" 
+                 class="w-full h-full object-cover">
+          </div>
+          
+          <!-- Floating highlight pill inside media -->
+          <div class="absolute bottom-8 right-6 bg-[#FFF200] text-charcoal font-black py-3 px-5 rounded-full shadow-lg text-sm z-20 flex items-center gap-2 border border-black/10">
+            <span>✨ Licensed in weeks</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- D. CORE COURSES DISPLAY GRID                 -->
+  <!-- ============================================ -->
+  <section id="courses" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-wider font-extrabold text-charcoal/60 bg-charcoal/5 px-3 py-1 rounded-full inline-block mb-3">Our Core Curriculum</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111625] leading-tight">
+          Explore Our Driving <span class="relative inline-block px-2 py-0.5"><span class="absolute inset-0 bg-[#FFF200] transform -skew-y-3"></span><span class="relative z-10">Courses</span></span>
+        </h2>
+        <p class="text-charcoal/70 mt-4 text-base">
+          From ground-up beginners to advanced learners needing a quick refresher, explore our highly rated customized programs.
+        </p>
+      </div>
+
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1: Theory Basics -->
+        <div class="bg-white rounded-2xl border border-borderGray overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full">
+          <!-- Image block -->
+          <div class="relative h-56 w-full overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop" alt="Driving theory online lesson illustration" class="w-full h-full object-cover">
+            <span class="absolute top-4 left-4 bg-charcoal text-[#FFF200] text-xs font-extrabold tracking-wider uppercase py-1.5 px-3 rounded-md shadow-md">
+              Step 1: Prep
+            </span>
+          </div>
+          <!-- Body content -->
+          <div class="p-8 flex flex-col flex-grow">
+            <span class="text-xs font-bold text-charcoal/50 uppercase tracking-widest mb-1.5">Classroom & Laws</span>
+            <h3 class="text-2xl font-extrabold text-[#111625] mb-3">Theory Basics</h3>
+            <p class="text-charcoal/70 text-sm leading-relaxed mb-6 flex-grow">
+              Learn critical right-of-way laws, sign layouts, hazard awareness, and DMV regulations under standard test parameters. Available online or classroom formats.
+            </p>
+            <div class="border-t border-borderGray pt-5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal/70">Dur: <b class="text-charcoal">10 Hours</b></span>
+              <button onclick="openBookingModal('Theory Basics')" class="text-sm font-extrabold text-[#111625] hover:text-[#FFF200] flex items-center gap-1 group transition-colors">
+                Start Learning 
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Practical Training -->
+        <div class="bg-white rounded-2xl border border-borderGray overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full">
+          <!-- Image block -->
+          <div class="relative h-56 w-full overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=600&auto=format&fit=crop" alt="Hands steering on wheel" class="w-full h-full object-cover">
+            <span class="absolute top-4 left-4 bg-charcoal text-[#FFF200] text-xs font-extrabold tracking-wider uppercase py-1.5 px-3 rounded-md shadow-md">
+              Step 2: Practical
+            </span>
+          </div>
+          <!-- Body content -->
+          <div class="p-8 flex flex-col flex-grow">
+            <span class="text-xs font-bold text-charcoal/50 uppercase tracking-widest mb-1.5">On-The-Road Drills</span>
+            <h3 class="text-2xl font-extrabold text-[#111625] mb-3">Practical Training</h3>
+            <p class="text-charcoal/70 text-sm leading-relaxed mb-6 flex-grow">
+              Get behind the wheel. Drive safely across suburbs, execute flawless parallel parking, and maneuver complex highway interchanges alongside state-licensed instructors.
+            </p>
+            <div class="border-t border-borderGray pt-5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal/70">Dur: <b class="text-charcoal">15 Hours</b></span>
+              <button onclick="openBookingModal('Practical Training')" class="text-sm font-extrabold text-[#111625] hover:text-[#FFF200] flex items-center gap-1 group transition-colors">
+                Get Started 
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Test Preparation -->
+        <div class="bg-white rounded-2xl border border-borderGray overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full">
+          <!-- Image block -->
+          <div class="relative h-56 w-full overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=600&auto=format&fit=crop" alt="Ready to start driving license test" class="w-full h-full object-cover">
+            <span class="absolute top-4 left-4 bg-charcoal text-[#FFF200] text-xs font-extrabold tracking-wider uppercase py-1.5 px-3 rounded-md shadow-md">
+              Step 3: Certification
+            </span>
+          </div>
+          <!-- Body content -->
+          <div class="p-8 flex flex-col flex-grow">
+            <span class="text-xs font-bold text-charcoal/50 uppercase tracking-widest mb-1.5">DMV Readiness</span>
+            <h3 class="text-2xl font-extrabold text-[#111625] mb-3">Test Preparation</h3>
+            <p class="text-charcoal/70 text-sm leading-relaxed mb-6 flex-grow">
+              Simulate actual DMV road test scoring criteria. We identify weak areas, correct bad alignment habits, and even provide you our school car for the real test day!
+            </p>
+            <div class="border-t border-borderGray pt-5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal/70">Dur: <b class="text-charcoal">6 Hours</b></span>
+              <button onclick="openBookingModal('Test Preparation')" class="text-sm font-extrabold text-[#111625] hover:text-[#FFF200] flex items-center gap-1 group transition-colors">
+                Enroll Now 
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- E. VIDEO CTA BANNER & STATISTICS RIBBON      -->
+  <!-- ============================================ -->
+  <section class="relative bg-charcoal overflow-hidden pt-28 pb-48">
+    <!-- Dark tinted background overlay -->
+    <div class="absolute inset-0 bg-cover bg-center mix-blend-multiply opacity-30 z-0" style="background-image: url('https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=1200&auto=format&fit=crop');"></div>
+    
+    <!-- Video Banner Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+      
+      <!-- Interactive Pulse Button -->
+      <button onclick="openVideoModal()" class="w-20 h-20 bg-[#FFF200] text-charcoal rounded-full flex items-center justify-center shadow-lg hover:scale-115 transform transition duration-300 relative group focus:outline-none mb-8" aria-label="Play Intro Video">
+        <!-- Pulse effect rings -->
+        <span class="absolute inset-0 rounded-full bg-[#FFF200] opacity-40 group-hover:animate-ping"></span>
+        <!-- Play Arrow Icon -->
+        <svg class="w-8 h-8 text-charcoal fill-current relative z-10 ml-1" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+
+      <h2 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4 max-w-3xl">
+        Learn Driving From Experts
+      </h2>
+      <p class="text-white/80 text-lg max-w-2xl leading-relaxed mb-6">
+        Take a virtual passenger seat. Watch our short 3-minute video program on essential car maneuvering rules and see how our instructors simplify tough topics.
+      </p>
+    </div>
+  </section>
+
+  <!-- Statistics Counter Ribbon (overlapping the video section) -->
+  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24">
+    <div class="bg-white rounded-2xl border border-borderGray shadow-2xl p-8 sm:p-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 divide-y sm:divide-y-0 lg:divide-x divide-borderGray">
+        
+        <!-- Column 1 -->
+        <div class="flex flex-col items-center justify-center text-center p-4 lg:p-0">
+          <span class="text-4xl lg:text-5xl font-black text-[#111625] mb-2">+7</span>
+          <span class="text-sm font-bold text-charcoal/60 uppercase tracking-wide">Expert Instructors</span>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="flex flex-col items-center justify-center text-center p-4 sm:pt-0 lg:p-0">
+          <span class="text-4xl lg:text-5xl font-black text-[#111625] mb-2">+3,000</span>
+          <span class="text-sm font-bold text-charcoal/60 uppercase tracking-wide">Lessons Passed</span>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="flex flex-col items-center justify-center text-center p-4 sm:pt-0 lg:p-0">
+          <span class="text-4xl lg:text-5xl font-black text-[#111625] mb-2">+20</span>
+          <span class="text-sm font-bold text-charcoal/60 uppercase tracking-wide">Course Curriculums</span>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="flex flex-col items-center justify-center text-center p-4 sm:pt-0 lg:p-0">
+          <span class="text-4xl lg:text-5xl font-black text-[#111625] mb-2">+1,450</span>
+          <span class="text-sm font-bold text-charcoal/60 uppercase tracking-wide">Success Students</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- F. TIERED PRICING SECTION                    -->
+  <!-- ============================================ -->
+  <section id="pricing" class="py-24 lg:py-32 bg-softGray border-b border-borderGray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-wider font-extrabold text-charcoal/60 bg-charcoal/5 px-3 py-1 rounded-full inline-block mb-3">Simple Packages</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111625] leading-tight">
+          Flexible <span class="relative inline-block px-2 py-0.5"><span class="absolute inset-0 bg-[#FFF200] transform -skew-x-3"></span><span class="relative z-10">Pricing</span></span> Options
+        </h2>
+        <p class="text-charcoal/70 mt-4 text-base">
+          Choose a transparent learning budget that best matches your personal learning timeframe. No hidden fees.
+        </p>
+      </div>
+
+      <!-- Pricing Table Structure -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Tier 1: Basic Plan -->
+        <div class="bg-white rounded-2xl border border-borderGray overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full">
+          <!-- Card Header (Charcoal Background) -->
+          <div class="bg-charcoal text-white p-8 text-center relative">
+            <h3 class="text-xl font-bold uppercase tracking-wider text-[#FFF200] mb-2">Basic Plan</h3>
+            <div class="flex items-center justify-center gap-1.5 mt-3">
+              <span class="text-4xl font-extrabold">$99</span>
+              <span class="text-xs text-white/65">/ Program</span>
+            </div>
+            <p class="text-xs text-white/50 mt-2">Perfect for brief refresher prep</p>
+          </div>
+          
+          <!-- Core features checklist -->
+          <div class="p-8 flex flex-col flex-grow">
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                5 Hours Behind-The-Wheel Lessons
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                1-on-1 Certified Professional Coach
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Basic Defensive Driving Theory PDF
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/40 line-through">
+                <svg class="w-5 h-5 text-charcoal/30 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                DMV Certified Car Rental for Road Exam
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/40 line-through">
+                <svg class="w-5 h-5 text-charcoal/30 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                Guaranteed Pass Protection
+              </li>
+            </ul>
+            
+            <button onclick="openBookingModal('Basic Plan ($99)')" class="w-full bg-charcoal hover:bg-charcoal/90 text-white font-extrabold py-3.5 px-6 rounded-lg text-sm text-center transition-colors">
+              Get Started
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 2: Standard Plan (Popular Option) -->
+        <div class="bg-white rounded-2xl border-2 border-charcoal overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full relative">
+          <!-- Pop badge -->
+          <span class="absolute top-4 right-4 bg-[#FFF200] text-charcoal text-[10px] font-black uppercase tracking-wider py-1 px-3.5 rounded-full z-10 shadow border border-charcoal/10">
+            Most Popular
+          </span>
+          
+          <!-- Card Header (Charcoal Background) -->
+          <div class="bg-charcoal text-white p-10 text-center relative pt-12">
+            <h3 class="text-xl font-bold uppercase tracking-wider text-[#FFF200] mb-2">Standard Plan</h3>
+            <div class="flex items-center justify-center gap-1.5 mt-3">
+              <span class="text-4xl font-extrabold">$199</span>
+              <span class="text-xs text-white/65">/ Program</span>
+            </div>
+            <p class="text-xs text-white/50 mt-2">Best value for average beginners</p>
+          </div>
+          
+          <!-- Core features checklist -->
+          <div class="p-8 flex flex-col flex-grow">
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                12 Hours Behind-The-Wheel Lessons
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Comprehensive Highway Driving Drills
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                DMV Test Simulation & Scoring Audit
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Certificate of Driving Completion
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/40 line-through">
+                <svg class="w-5 h-5 text-charcoal/30 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                DMV Certified Car Rental for Road Exam
+              </li>
+            </ul>
+            
+            <button onclick="openBookingModal('Standard Plan ($199)')" class="w-full bg-[#FFF200] hover:bg-accentYellowHover text-charcoal font-black py-4 px-6 rounded-lg text-sm text-center shadow transition-colors">
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 3: Premium Plan -->
+        <div class="bg-white rounded-2xl border border-borderGray overflow-hidden shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col h-full">
+          <!-- Card Header (Charcoal Background) -->
+          <div class="bg-charcoal text-white p-8 text-center relative">
+            <h3 class="text-xl font-bold uppercase tracking-wider text-[#FFF200] mb-2">Premium Plan</h3>
+            <div class="flex items-center justify-center gap-1.5 mt-3">
+              <span class="text-4xl font-extrabold">$299</span>
+              <span class="text-xs text-white/65">/ Program</span>
+            </div>
+            <p class="text-xs text-white/50 mt-2">Total VIP support from zero to license</p>
+          </div>
+          
+          <!-- Core features checklist -->
+          <div class="p-8 flex flex-col flex-grow">
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                20 Hours Custom Behind-The-Wheel Sessions
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Full Road Hazard Simulator Drills
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                DMV Certified Car Rental for Road Exam Day
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Complete Pick Up & Drop Off Services Included
+              </li>
+              <li class="flex items-start gap-3 text-sm text-charcoal/85">
+                <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Guaranteed Pass Guarantee & Refresher drills
+              </li>
+            </ul>
+            
+            <button onclick="openBookingModal('Premium Plan ($299)')" class="w-full bg-charcoal hover:bg-charcoal/90 text-white font-extrabold py-3.5 px-6 rounded-lg text-sm text-center transition-colors">
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- G. MEET THE INSTRUCTORS TEAM GRID           -->
+  <!-- ============================================ -->
+  <section id="instructors" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-wider font-extrabold text-[#111625] bg-[#FFF200]/30 px-3.5 py-1.5 rounded-full inline-block mb-3">Our Dedicated Staff</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111625] leading-tight">
+          Meet Our Expert Trainers
+        </h2>
+        <p class="text-charcoal/70 mt-4 text-base">
+          Our state-licensed, immensely supportive coaches make behind-the-wheel instruction friendly, straightforward, and fun.
+        </p>
+      </div>
+
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Instructor 1 -->
+        <div class="group rounded-2xl overflow-hidden border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="relative h-96 overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" alt="Sarah Jenkins, Defensive Driving Coach" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            
+            <!-- Quick hover social vectors overlay -->
+            <div class="absolute inset-0 bg-charcoal/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              </span>
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+              </span>
+            </div>
+          </div>
+          <!-- Info Panel underneath -->
+          <div class="bg-charcoal p-6 text-center text-white">
+            <h4 class="text-xl font-bold tracking-tight">Sarah Jenkins</h4>
+            <p class="text-sm text-[#FFF200] font-medium mt-1">Defensive Driving Specialist</p>
+          </div>
+        </div>
+
+        <!-- Instructor 2 -->
+        <div class="group rounded-2xl overflow-hidden border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="relative h-96 overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" alt="Marcus Vance, Highway & High-Speed Specialist" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            
+            <!-- Quick hover social vectors overlay -->
+            <div class="absolute inset-0 bg-charcoal/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              </span>
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+              </span>
+            </div>
+          </div>
+          <!-- Info Panel underneath -->
+          <div class="bg-charcoal p-6 text-center text-white">
+            <h4 class="text-xl font-bold tracking-tight">Marcus Vance</h4>
+            <p class="text-sm text-[#FFF200] font-medium mt-1">Highway Drills Expert</p>
+          </div>
+        </div>
+
+        <!-- Instructor 3 -->
+        <div class="group rounded-2xl overflow-hidden border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger">
+          <div class="relative h-96 overflow-hidden bg-charcoal/5">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" alt="Elena Rostova, Parallel Parking & Prep Expert" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            
+            <!-- Quick hover social vectors overlay -->
+            <div class="absolute inset-0 bg-charcoal/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              </span>
+              <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-[#FFF200] transition-colors cursor-pointer shadow">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+              </span>
+            </div>
+          </div>
+          <!-- Info Panel underneath -->
+          <div class="bg-charcoal p-6 text-center text-white">
+            <h4 class="text-xl font-bold tracking-tight">Elena Rostova</h4>
+            <p class="text-sm text-[#FFF200] font-medium mt-1">Exam & DMV Simulation Lead</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- H. CUSTOMER TESTIMONIALS                     -->
+  <!-- ============================================ -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-softGray border-y border-borderGray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Left Aligned Header -->
+      <div class="max-w-3xl mb-16">
+        <span class="text-xs uppercase tracking-widest font-extrabold text-charcoal bg-[#FFF200]/40 px-3.5 py-1.5 rounded-full inline-block mb-3">
+          What They Say
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111625] leading-tight">
+          Our Students' Success Stories
+        </h2>
+        <p class="text-charcoal/70 mt-4 text-base max-w-2xl">
+          Join thousands of confident drivers who conquered road anxiety and passed their exams on the first try with DriveSkill.
+        </p>
+      </div>
+
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col justify-between h-full">
+          <div>
+            <!-- Star rankings -->
+            <div class="flex text-amber-400 mb-6">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            
+            <p class="text-charcoal/80 text-sm leading-relaxed italic mb-8">
+              "I was terrified of highway lane merging and parallel parking. Coach Vance made it incredibly simple, laying down physical reference points on the car which helped me pass my DMV test perfectly on the first try!"
+            </p>
+          </div>
+          
+          <!-- Micro Profile Footer -->
+          <div class="flex items-center gap-4 pt-4 border-t border-borderGray">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Chloe Davis" class="w-12 h-12 rounded-full object-cover shadow-sm">
+            <div>
+              <h4 class="font-bold text-[#111625] text-sm">Chloe Davis</h4>
+              <span class="text-xs text-charcoal/50 font-medium">Verified Student</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col justify-between h-full">
+          <div>
+            <!-- Star rankings -->
+            <div class="flex text-amber-400 mb-6">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            
+            <p class="text-charcoal/80 text-sm leading-relaxed italic mb-8">
+              "Amazing experience. The office team handles all DMV paperwork, pick up services are always punctual, and Sarah was so understanding of my initial anxiety. Can't recommend DriveSkill enough!"
+            </p>
+          </div>
+          
+          <!-- Micro Profile Footer -->
+          <div class="flex items-center gap-4 pt-4 border-t border-borderGray">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" alt="Ethan Reynolds" class="w-12 h-12 rounded-full object-cover shadow-sm">
+            <div>
+              <h4 class="font-bold text-[#111625] text-sm">Ethan Reynolds</h4>
+              <span class="text-xs text-charcoal/50 font-medium">Verified Student</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-8 rounded-2xl border border-borderGray shadow-premium hover:shadow-premiumHover hover-card-trigger flex flex-col justify-between h-full">
+          <div>
+            <!-- Star rankings -->
+            <div class="flex text-amber-400 mb-6">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            
+            <p class="text-charcoal/80 text-sm leading-relaxed italic mb-8">
+              "Being a mature student returning to the road, I needed specific, direct guidance. Elena’s focus on structured DMV score metrics made all the difference. Highly secure cars and very smooth processes!"
+            </p>
+          </div>
+          
+          <!-- Micro Profile Footer -->
+          <div class="flex items-center gap-4 pt-4 border-t border-borderGray">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="Sophia Lin" class="w-12 h-12 rounded-full object-cover shadow-sm">
+            <div>
+              <h4 class="font-bold text-[#111625] text-sm">Sophia Lin</h4>
+              <span class="text-xs text-charcoal/50 font-medium">Verified Student</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- I. NEWSLETTER OPT-IN BANNER & FOOTER         -->
+  <!-- ============================================ -->
+  
+  <!-- Newsletter Block -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-softGray rounded-3xl border border-borderGray overflow-hidden shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+          
+          <!-- Left: embedded image asset snippet -->
+          <div class="lg:col-span-5 relative min-h-[250px] lg:min-h-full bg-charcoal">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=600&auto=format&fit=crop" alt="Hands driving with car interior console visible" class="absolute inset-0 w-full h-full object-cover opacity-80">
+            <!-- decorative layout filter overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal/40 to-transparent"></div>
+          </div>
+
+          <!-- Right Form Area -->
+          <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-charcoal mb-3">
+              Subscribe For Exclusive Tips & Offers!
+            </h3>
+            <p class="text-charcoal/70 text-sm leading-relaxed mb-8 max-w-lg">
+              Get weekly safety checklists, DMV scoring guidelines, and seasonal enrollment discounts delivered straight to your inbox.
+            </p>
+            
+            <!-- Horizontal Web Form -->
+            <form onsubmit="handleNewsletterSubmit(event)" class="space-y-4">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="email" id="newsletter-email" required placeholder="Your email address" class="flex-grow py-4 px-5 rounded-lg border border-borderGray text-sm focus:outline-none focus:ring-2 focus:ring-charcoal bg-white font-medium">
+                <button type="submit" class="bg-charcoal hover:bg-charcoal/90 text-white font-extrabold py-4 px-8 rounded-lg text-sm transition-colors duration-200">
+                  Subscribe
+                </button>
+              </div>
+              <p class="text-[11px] text-charcoal/40">We value your privacy. Unsubscribe anytime with a single click.</p>
+            </form>
+            
+            <!-- Subscription success feedback inside UI -->
+            <div id="newsletter-success" class="hidden mt-4 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+              🎉 Thank you for subscribing! Keep an eye on your inbox for your first DMV prep checklist.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structural Footer Block -->
+  <footer class="bg-charcoal text-white pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top split -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Corporate Presentation -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="#hero" class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#FFF200] text-charcoal rounded-full flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v7M2 12h7M15 12h7M12 15v7"/>
+              </svg>
+            </div>
+            <span class="text-2xl font-extrabold text-white">Drive<span class="text-[#FFF200]">Skill</span></span>
+          </a>
+          
+          <p class="text-white/60 text-sm leading-relaxed">
+            DriveSkill is a state-licensed premier driving education academy helping prospective students secure independent mobility and absolute road confidence with custom 1-on-1 programs.
+          </p>
+          
+          <!-- Contact information items -->
+          <div class="space-y-3 pt-2">
+            <span class="flex items-center gap-3 text-sm text-white/80">
+              <span class="w-5 h-5 flex items-center justify-center text-[#FFF200]">
+                <!-- phone -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.14-4.117-6.942-6.942l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </span>
+              +1 (555) 019-2834
+            </span>
+            <span class="flex items-center gap-3 text-sm text-white/80">
+              <span class="w-5 h-5 flex items-center justify-center text-[#FFF200]">
+                <!-- location -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </span>
+              Stantons Street 234 - CA
+            </span>
+          </div>
+        </div>
+
+        <!-- Links Grid Column 1 (Pages) -->
+        <div class="md:col-span-2">
+          <h4 class="text-base font-extrabold text-white mb-6 uppercase tracking-wider border-l-2 border-[#FFF200] pl-3">Pages</h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li><a href="#hero" class="hover:text-[#FFF200] transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-[#FFF200] transition-colors">About Academy</a></li>
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Course Programs</a></li>
+            <li><a href="#pricing" class="hover:text-[#FFF200] transition-colors">Pricing Packages</a></li>
+            <li><a href="#instructors" class="hover:text-[#FFF200] transition-colors">Our Trainers</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Grid Column 2 (Courses) -->
+        <div class="md:col-span-2">
+          <h4 class="text-base font-extrabold text-white mb-6 uppercase tracking-wider border-l-2 border-[#FFF200] pl-3">Programs</h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Theory Basics</a></li>
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Practical Road Drills</a></li>
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Exam Simulation</a></li>
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Defensive Driving</a></li>
+            <li><a href="#courses" class="hover:text-[#FFF200] transition-colors">Refresher Sessions</a></li>
+          </ul>
+        </div>
+
+        <!-- Gallery Grid Elements -->
+        <div class="md:col-span-4">
+          <h4 class="text-base font-extrabold text-white mb-6 uppercase tracking-wider border-l-2 border-[#FFF200] pl-3">Our Activity</h4>
+          <div class="grid grid-cols-3 gap-2">
+            <!-- image 1 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=150" alt="student driver gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+            <!-- image 2 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=150" alt="steering wheel gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+            <!-- image 3 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150" alt="lesson mock gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+            <!-- image 4 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150" alt="instructor driving gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+            <!-- image 5 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=150" alt="interior gear gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+            <!-- image 6 -->
+            <div class="relative group aspect-square rounded-md overflow-hidden bg-white/10">
+              <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=150" alt="car dashboard gallery" class="w-full h-full object-cover transition duration-300 group-hover:scale-110">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Absolute Bottom copyright notice -->
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/45">
+        <span>&copy; 2026 DriveSkill Driving Academy. All Rights Reserved.</span>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================ -->
+  <!-- MODALS & PORTAL ELEMENTS                     -->
+  <!-- ============================================ -->
+
+  <!-- Premium Booking & Enrollment Modal Drawer -->
+  <div id="booking-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block">
+      <div class="fixed inset-0 bg-charcoal/80 transition-opacity" aria-hidden="true" onclick="closeBookingModal()"></div>
+
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <!-- Modal Body -->
+      <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-borderGray">
+        
+        <!-- Header -->
+        <div class="bg-charcoal text-white px-6 py-6 flex items-center justify-between border-b border-white/10">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Book Your Driving Class</h3>
+            <p class="text-xs text-[#FFF200]/90 mt-1">Start your journey to freedom today.</p>
+          </div>
+          <button onclick="closeBookingModal()" class="text-white/60 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors" aria-label="Close Booking Modal">
+            <!-- Close icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Form content -->
+        <form onsubmit="handleBookingFormSubmit(event)" class="p-6 space-y-4">
+          <!-- Hidden label for program context -->
+          <div>
+            <label class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Selected Program</label>
+            <input type="text" id="modal-program-input" readonly class="w-full bg-softGray border border-borderGray rounded-lg py-3 px-4 text-sm font-extrabold text-charcoal/80 focus:outline-none">
+          </div>
+
+          <!-- Name fields -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="first-name" class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">First Name</label>
+              <input type="text" id="first-name" required placeholder="John" class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+            </div>
+            <div>
+              <label for="last-name" class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Last Name</label>
+              <input type="text" id="last-name" required placeholder="Doe" class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Email & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-email" class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Email</label>
+              <input type="email" id="contact-email" required placeholder="john@example.com" class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+            </div>
+            <div>
+              <label for="contact-phone" class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Phone Number</label>
+              <input type="tel" id="contact-phone" required placeholder="(555) 000-0000" class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Scheduler slot select -->
+          <div>
+            <label for="booking-date" class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Preferred Date & Time</label>
+            <div class="grid grid-cols-2 gap-3">
+              <input type="date" id="booking-date" required class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+              <select id="booking-time" required class="w-full bg-white border border-borderGray rounded-lg py-3 px-4 text-sm text-charcoal focus:ring-2 focus:ring-[#FFF200] focus:outline-none">
+                <option value="morning">Morning (08:00 - 12:00)</option>
+                <option value="afternoon">Afternoon (12:00 - 17:00)</option>
+                <option value="evening">Evening (17:00 - 21:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- State driver checkbox license goals -->
+          <div>
+            <label class="block text-xs font-bold text-charcoal/60 uppercase tracking-wide mb-1.5">Experience Level</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="border border-borderGray rounded-lg p-3 text-center cursor-pointer hover:bg-softGray block">
+                <input type="radio" name="experience" value="beginner" checked class="sr-only">
+                <span class="text-xs font-bold block text-charcoal">Beginner</span>
+                <span class="text-[10px] text-charcoal/50 block mt-0.5">Never driven</span>
+              </label>
+              <label class="border border-borderGray rounded-lg p-3 text-center cursor-pointer hover:bg-softGray block">
+                <input type="radio" name="experience" value="intermediate" class="sr-only">
+                <span class="text-xs font-bold block text-charcoal">Intermediate</span>
+                <span class="text-[10px] text-charcoal/50 block mt-0.5">Has permit</span>
+              </label>
+              <label class="border border-borderGray rounded-lg p-3 text-center cursor-pointer hover:bg-softGray block">
+                <input type="radio" name="experience" value="advanced" class="sr-only">
+                <span class="text-xs font-bold block text-charcoal">Refresher</span>
+                <span class="text-[10px] text-charcoal/50 block mt-0.5">Needs prep</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Actions -->
+          <div class="pt-4 border-t border-borderGray flex items-center justify-end gap-3">
+            <button type="button" onclick="closeBookingModal()" class="bg-softGray hover:bg-borderGray text-charcoal font-bold py-3 px-5 rounded-lg text-xs transition-colors">
+              Cancel
+            </button>
+            <button type="submit" class="bg-[#FFF200] hover:bg-accentYellowHover text-charcoal font-extrabold py-3.5 px-6 rounded-lg text-xs shadow transition-colors">
+              Confirm & Book
+            </button>
+          </div>
+        </form>
+
+        <!-- Dynamic inline booking feedback instead of simple window alert -->
+        <div id="modal-success" class="hidden p-8 text-center space-y-4">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          </div>
+          <h4 class="text-2xl font-black text-[#111625]">Booking Success!</h4>
+          <p class="text-sm text-charcoal/70 leading-relaxed max-w-sm mx-auto">
+            Your lesson reservation request has been secured. Our coordination specialist will contact you in the next 2 hours via phone or email to finalize details.
+          </p>
+          <button onclick="closeBookingModal()" class="bg-charcoal hover:bg-charcoal/90 text-white font-bold py-3 px-8 rounded-lg text-xs inline-block mt-4 transition-colors">
+            Back to Website
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- High-fidelity Video Player Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden" role="dialog" aria-modal="true">
+    <!-- Backdrop overlay -->
+    <div class="fixed inset-0 bg-charcoal/90" onclick="closeVideoModal()"></div>
+    
+    <!-- Modal panel frame -->
+    <div class="relative z-10 w-full max-w-4xl mx-4 aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+      <!-- Simulated Player Custom UI (To avoid non-compiling custom assets and keep it premium and interactive) -->
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000&auto=format&fit=crop');">
+        <!-- Overlay backdrop of player -->
+        <div class="absolute inset-0 bg-black/60 flex flex-col justify-between p-6 sm:p-10">
+          
+          <!-- Top bar -->
+          <div class="flex justify-between items-center text-white">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight">DriveSkill Academy Introduction (3:15 min)</span>
+            <button onclick="closeVideoModal()" class="text-white/60 hover:text-white p-2 rounded-full bg-white/10 transition-colors" aria-label="Close Video">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Center Content playing state -->
+          <div class="flex flex-col items-center justify-center text-center text-white my-auto">
+            <span class="inline-block bg-[#FFF200] text-charcoal p-3 rounded-full animate-bounce mb-3">
+              <!-- Play animation indicator symbol -->
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <p class="text-base sm:text-lg font-bold">Simulating High-Quality Course Video Stream...</p>
+            <p class="text-xs text-white/60 max-w-md mt-1">Defensive driving protocols, highway maneuvers, parallel guidance drills, and license secrets.</p>
+          </div>
+
+          <!-- Bottom timeline control simulation -->
+          <div class="space-y-3">
+            <div class="h-1 w-full bg-white/20 rounded-full overflow-hidden relative">
+              <div class="absolute inset-y-0 left-0 bg-[#FFF200] w-2/5 rounded-full animate-[pulse_2s_infinite]"></div>
+            </div>
+            <div class="flex justify-between items-center text-xs text-white/70">
+              <div class="flex items-center gap-4">
+                <span>Play / Pause</span>
+                <span>01:14 / 03:15</span>
+              </div>
+              <span>1080p Quality</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT LOGIC                             -->
+  <!-- ============================================ -->
+  <script>
+    // Sticky header shadow handler
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-md', 'bg-white/95', 'backdrop-blur-sm');
+        header.classList.remove('bg-white');
+      } else {
+        header.classList.remove('shadow-md', 'bg-white/95', 'backdrop-blur-sm');
+        header.classList.add('bg-white');
+      }
+    });
+
+    // Mobile Hamburger Navigation Drawer controller
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenu.classList.contains('hidden');
+      if (isExpanded) {
+        mobileMenu.classList.remove('hidden');
+        hamburgerIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    });
+
+    // Dismiss drawer on link clicking
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Modal Booking controllers
+    const bookingModal = document.getElementById('booking-modal');
+    const bookingForm = bookingModal.querySelector('form');
+    const modalSuccess = document.getElementById('modal-success');
+    const programInput = document.getElementById('modal-program-input');
+
+    function openBookingModal(programName) {
+      bookingModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden'); // Lock scroll background
+      
+      // Update form context
+      programInput.value = programName + ' Session';
+      
+      // Reset form states
+      bookingForm.classList.remove('hidden');
+      modalSuccess.classList.add('hidden');
+      bookingForm.reset();
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBookingFormSubmit(event) {
+      event.preventDefault(); // Prevent page refresh reload
+      
+      // Animate form transitions
+      bookingForm.classList.add('hidden');
+      modalSuccess.classList.remove('hidden');
+    }
+
+    // Video Lightbox controllers
+    const videoModal = document.getElementById('video-modal');
+
+    function openVideoModal() {
+      videoModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Newsletter Opt-in submission
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailField = document.getElementById('newsletter-email');
+      const successBox = document.getElementById('newsletter-success');
+      
+      if (emailField.value) {
+        // Mocking submit success dynamically in UI
+        successBox.classList.remove('hidden');
+        emailField.value = '';
+        
+        // Auto-dismiss response highlight after 6 seconds
+        setTimeout(() => {
+          successBox.classList.add('hidden');
+        }, 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>

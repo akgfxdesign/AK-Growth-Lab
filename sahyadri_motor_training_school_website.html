@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahyadri Motor Training School - Premium Driving Lessons in Maharashtra</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality SVG icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#ea580c', // Traditional Maharashtrian vibrant orange/saffron
+                            dark: '#0f172a',   // Modern slate
+                            gold: '#fbbf24',   // Trust accents
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .tab-active { border-bottom: 3px solid #ea580c; color: #ea580c; font-weight: 700; }
+        /* Simple Pulse and Custom Transitions */
+        .hover-lift { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.15); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-brand-dark text-white text-xs sm:text-sm py-2 px-4 flex justify-between items-center border-b border-slate-700">
+        <div class="flex items-center space-x-4">
+            <span><i class="fa-solid fa-phone text-brand-orange mr-1"></i> +91 98765 43210</span>
+            <span class="hidden md:inline"><i class="fa-solid fa-envelope text-brand-orange mr-1"></i> contact@sahyadridriving.com</span>
+            <span class="hidden sm:inline"><i class="fa-solid fa-location-dot text-brand-orange mr-1"></i> MH RTO Authorized (MH-12 / MH-01 / MH-15)</span>
+        </div>
+        <div class="flex items-center space-x-3">
+            <span class="font-medium">भाषा / Language:</span>
+            <button onclick="changeLanguage('en')" id="btn-en" class="px-2 py-0.5 rounded font-bold bg-brand-orange text-white">EN</button>
+            <button onclick="changeLanguage('mr')" id="btn-mr" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition">मराठी</button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-slate-200">
+        <div class="max-width-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center space-x-3">
+                        <div class="h-12 w-12 bg-gradient-to-br from-brand-orange to-amber-500 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-extrabold font-display tracking-tight text-brand-dark" id="nav-brand-title">SAHYADRI</span>
+                            <span class="block text-xs uppercase tracking-widest text-brand-orange font-bold" id="nav-brand-subtitle">Motor Training School</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#hero" class="text-slate-600 hover:text-brand-orange font-semibold transition" id="nav-home">Home</a>
+                    <a href="#packages" class="text-slate-600 hover:text-brand-orange font-semibold transition" id="nav-packages">Packages</a>
+                    <a href="#test" class="text-slate-600 hover:text-brand-orange font-semibold transition" id="nav-quiz">RTO Mock Test</a>
+                    <a href="#calculator" class="text-slate-600 hover:text-brand-orange font-semibold transition" id="nav-calc">Fee Calculator</a>
+                    <a href="#portal" class="text-slate-600 hover:text-brand-orange font-semibold transition" id="nav-portal">Student Dashboard</a>
+                    <a href="#contact" class="bg-brand-orange hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-bold shadow-sm transition transform hover:scale-105" id="nav-book-btn">Book Now</a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="flex items-center lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-brand-orange focus:outline-none focus:text-brand-orange" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block text-slate-600 font-semibold py-2 border-b border-slate-100" id="m-nav-home">Home</a>
+            <a href="#packages" onclick="toggleMobileMenu()" class="block text-slate-600 font-semibold py-2 border-b border-slate-100" id="m-nav-packages">Packages & Prices</a>
+            <a href="#test" onclick="toggleMobileMenu()" class="block text-slate-600 font-semibold py-2 border-b border-slate-100" id="m-nav-quiz">RTO Mock Test</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block text-slate-600 font-semibold py-2 border-b border-slate-100" id="m-nav-calc">Estimate Fees</a>
+            <a href="#portal" onclick="toggleMobileMenu()" class="block text-slate-600 font-semibold py-2 border-b border-slate-100" id="m-nav-portal">Student Portal</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block bg-brand-orange text-white text-center font-bold py-3 rounded-lg" id="m-nav-book">Book Trial Lesson</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-gradient-to-br from-slate-900 via-slate-850 to-brand-dark text-white pt-12 pb-24 md:py-32 px-4 overflow-hidden">
+        <!-- Abstract Background Decorative Blobs -->
+        <div class="absolute inset-0 opacity-15 mix-blend-color-dodge pointer-events-none">
+            <div class="absolute top-10 right-10 w-96 h-96 bg-brand-orange rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 left-10 w-80 h-80 bg-amber-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Hero Left: Sales Copy -->
+            <div class="lg:col-span-7 space-y-6 md:space-y-8 text-center lg:text-left">
+                <!-- Local trust banner -->
+                <div class="inline-flex items-center space-x-2 bg-brand-orange/20 border border-brand-orange/40 px-4 py-1.5 rounded-full text-brand-orange text-xs md:text-sm font-semibold uppercase tracking-wider mx-auto lg:mx-0">
+                    <i class="fa-solid fa-award"></i>
+                    <span id="hero-badge">ISO 9001:2015 & Government RTO Approved Academy</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display leading-tight tracking-tight" id="hero-heading">
+                    Drive with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-500 to-yellow-400">Confidence</span>, Drive Safely!
+                </h1>
+                
+                <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed" id="hero-subheading">
+                    Master the art of driving with Maharashtra's most trusted training school. Certified instructors, modern dual-controlled vehicles, and free RTO learning license prep.
+                </p>
+
+                <!-- Interactive key benefits list -->
+                <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+                    <div class="flex items-center space-x-2 text-slate-200 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                        <span id="feat-1">Home Pickup & Drop</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-200 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                        <span id="feat-2">Modern Simulator Training</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-200 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                        <span id="feat-3">Special Ladies Batches</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-200 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-orange"></i>
+                        <span id="feat-4">Dual-Controlled Safe Cars</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start">
+                    <a href="#contact" class="bg-brand-orange hover:bg-orange-600 text-white text-center px-8 py-4 rounded-xl font-bold shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-1" id="hero-btn-primary">Book Free Demo</a>
+                    <a href="#test" class="bg-slate-800 hover:bg-slate-700 text-white text-center border border-slate-700 px-8 py-4 rounded-xl font-bold transition transform hover:-translate-y-1 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-id-card text-brand-orange"></i>
+                        <span id="hero-btn-secondary">Practice RTO Mock Exam</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Quick Enquiry / Registration Form & Visual Highlight -->
+            <div class="lg:col-span-5">
+                <div class="bg-white text-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative border border-slate-100">
+                    <div class="absolute -top-4 -right-4 bg-brand-orange text-white text-xs font-bold px-3 py-1.5 rounded-lg rotate-12 uppercase tracking-wide shadow-md">
+                        <i class="fa-solid fa-fire mr-1"></i> <span id="promo-tag">New Batch starting soon!</span>
+                    </div>
+
+                    <h3 class="text-xl md:text-2xl font-bold text-brand-dark mb-2" id="form-heading">Request Callback / Apply</h3>
+                    <p class="text-sm text-slate-500 mb-6" id="form-subheading">Fill in details to get our fee brochures and package customized.</p>
+                    
+                    <form id="hero-lead-form" class="space-y-4" onsubmit="handleLeadSubmit(event)">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-fullname">Full Name</label>
+                            <input type="text" required placeholder="e.g. Rahul Deshmukh" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-phone">Mobile Number</label>
+                            <div class="flex">
+                                <span class="bg-slate-100 px-3 py-3 rounded-l-lg border border-r-0 border-slate-200 text-sm text-slate-500 font-semibold">+91</span>
+                                <input type="tel" required pattern="[0-9]{10}" placeholder="9876543210" class="w-full px-4 py-3 rounded-r-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-rto">Select Branch (RTO)</label>
+                                <select class="w-full px-3 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm bg-white">
+                                    <option value="MH-12">Pune (MH-12)</option>
+                                    <option value="MH-01">Mumbai (MH-01)</option>
+                                    <option value="MH-15">Nashik (MH-15)</option>
+                                    <option value="MH-02">Mumbai West (MH-02)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-course">Course Type</label>
+                                <select class="w-full px-3 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm bg-white">
+                                    <option id="course-opt1" value="car-only">Car Only (4-Wheeler)</option>
+                                    <option id="course-opt2" value="bike-only">Two Wheeler Only</option>
+                                    <option id="course-opt3" value="combo">Combo (Car + Bike)</option>
+                                    <option id="course-opt4" value="advanced">Advanced Refresher</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3.5 rounded-lg shadow-md transition transform hover:scale-[1.01]" id="btn-submit-lead">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Send Callback Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Quick Trust Stats Section -->
+    <section class="relative z-20 -mt-10 px-4">
+        <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 border border-slate-100">
+            <div class="flex items-center space-x-4 border-r border-slate-100 last:border-0 pr-2">
+                <div class="h-12 w-12 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center text-xl font-bold flex-shrink-0">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl md:text-3xl font-extrabold text-brand-dark">15,000+</span>
+                    <span class="text-xs md:text-sm text-slate-500 font-medium" id="stat-1">Students Certified</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 border-r border-slate-100 last:border-0 pr-2">
+                <div class="h-12 w-12 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center text-xl font-bold flex-shrink-0">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl md:text-3xl font-extrabold text-brand-dark">99.2%</span>
+                    <span class="text-xs md:text-sm text-slate-500 font-medium" id="stat-2">RTO Test Pass Rate</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 border-r border-slate-100 last:border-0 pr-2">
+                <div class="h-12 w-12 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center text-xl font-bold flex-shrink-0">
+                    <i class="fa-solid fa-road"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl md:text-3xl font-extrabold text-brand-dark">25+ Yrs</span>
+                    <span class="text-xs md:text-sm text-slate-500 font-medium" id="stat-3">Combined Experience</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="h-12 w-12 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center text-xl font-bold flex-shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl md:text-3xl font-extrabold text-brand-dark">100%</span>
+                    <span class="text-xs md:text-sm text-slate-500 font-medium" id="stat-4">Dual-Control Vehicles</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses & Packages Section -->
+    <section id="packages" class="py-20 px-4 bg-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold font-display text-brand-dark mb-4" id="section-packages-title">Our Premium Training Packages</h2>
+                <div class="h-1 w-24 bg-brand-orange mx-auto mb-4 rounded-full"></div>
+                <p class="text-slate-600" id="section-packages-subtitle">Choose a schedule that suits you. From budget-friendly standard programs to comprehensive license assistance courses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1: Basic Hatchback Manual -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white p-6 relative">
+                            <span class="absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">Popular</span>
+                            <h3 class="text-xl font-bold" id="pkg1-title">Hatchback Mastery (Manual)</h3>
+                            <p class="text-slate-400 text-xs mt-1" id="pkg1-desc">Perfect for beginners driving Swift, i10, or WagonR.</p>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-3xl font-extrabold">₹5,500</span>
+                                <span class="text-slate-400 text-xs ml-2">/ Complete Course</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> <strong>15 Days</strong> Practical (15 km/day)</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> 2 Simulator Training Sessions</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Free RTO Learning License assistance</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Hand-held route practice</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Basic mechanical checkup training</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectPackage('Hatchback Mastery (Manual)', 5500)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-center text-sm transition">Select & Customize</button>
+                    </div>
+                </div>
+
+                <!-- Package 2: Premium Sedan Automatic -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border-2 border-brand-orange hover-lift relative flex flex-col justify-between">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-orange text-white text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-md">Recommended</div>
+                    <div>
+                        <div class="bg-gradient-to-r from-brand-orange to-amber-500 text-white p-6">
+                            <h3 class="text-xl font-bold" id="pkg2-title">Sedan & SUV (Auto / Manual)</h3>
+                            <p class="text-orange-100 text-xs mt-1" id="pkg2-desc">Learn automatic transmission & larger vehicle controls (Honda City / Creta).</p>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-3xl font-extrabold">₹7,500</span>
+                                <span class="text-orange-100 text-xs ml-2">/ Complete Course</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> <strong>20 Days</strong> Practical (15-20 km/day)</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> 4 Advanced Simulator Sessions</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> <strong>Permanent RTO License assistance</strong></li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Highway Driving Session (MH Express highways)</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Dual controls & panic recovery tips</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectPackage('Sedan & SUV (Auto / Manual)', 7500)" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-center text-sm shadow-md transition">Select & Customize</button>
+                    </div>
+                </div>
+
+                <!-- Package 3: Combined Combo Plan -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white p-6">
+                            <h3 class="text-xl font-bold" id="pkg3-title">Ultimate Combo (Car + Bike)</h3>
+                            <p class="text-slate-400 text-xs mt-1" id="pkg3-desc">The ultimate package to obtain both 4-wheeler and 2-wheeler licenses.</p>
+                            <div class="mt-4 flex items-baseline">
+                                <span class="text-3xl font-extrabold">₹9,000</span>
+                                <span class="text-slate-400 text-xs ml-2">/ All Inclusive</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Hatchback/Sedan training + Gear Motorcycle</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> <strong>25 Total Days</strong> of personalized practicals</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> <strong>Dual license RTO help (MCWG & LMV)</strong></li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Free study booklet & practice papers</li>
+                                <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Defensive driving certifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectPackage('Ultimate Combo (Car + Bike)', 9000)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-center text-sm transition">Select & Customize</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive RTO Mock Test Section -->
+    <section id="test" class="py-20 px-4 bg-white relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="bg-brand-orange/10 text-brand-orange text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 inline-block">RTO Exam Practice App</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark" id="rto-app-title">Free RTO Maharashtra Mock Test</h2>
+                <p class="text-slate-500 mt-2" id="rto-app-subtitle">Crack your official Learning License exam on the first attempt. Practice actual Indian RTO questions below!</p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                <!-- Quiz Header Progress -->
+                <div class="bg-brand-dark text-white p-6 flex flex-col sm:flex-row justify-between items-center border-b border-slate-700">
+                    <span class="text-sm font-semibold tracking-wide" id="quiz-question-indicator">Question 1 of 5</span>
+                    <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                        <span class="text-xs bg-brand-orange/30 text-brand-orange border border-brand-orange/50 px-3 py-1 rounded-full font-bold">Passing Score Required: 60%</span>
+                        <div class="font-bold text-sm">Score: <span id="quiz-live-score" class="text-brand-orange">0</span>/5</div>
+                    </div>
+                </div>
+
+                <!-- Quiz Main Body -->
+                <div class="p-6 md:p-8">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-200 rounded-full h-2 mb-6">
+                        <div id="quiz-progress-bar" class="bg-brand-orange h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div id="question-card" class="space-y-6">
+                        <!-- Sign Icon/Illustration Frame if applicable -->
+                        <div id="question-sign-container" class="hidden flex justify-center py-4 bg-white border border-slate-200 rounded-xl max-w-[200px] mx-auto shadow-inner">
+                            <img id="question-sign-img" src="" alt="RTO Road Sign" class="h-28 object-contain">
+                        </div>
+
+                        <!-- Question Text -->
+                        <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">
+                            Near a pedestrian crossing, when the pedestrians are waiting to cross the road, you should:
+                        </h3>
+
+                        <!-- Option Buttons -->
+                        <div class="grid grid-cols-1 gap-3.5" id="options-container">
+                            <!-- Option Template (Rendered via JS) -->
+                            <button class="w-full text-left px-5 py-4 rounded-xl border border-slate-200 bg-white hover:border-brand-orange hover:bg-slate-100 transition duration-150 flex items-center justify-between">
+                                <span>Sound horn and proceed</span>
+                                <i class="fa-regular fa-circle text-slate-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Explanation Feedback (Hidden initially) -->
+                    <div id="explanation-box" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start space-x-3">
+                        <i class="fa-solid fa-circle-info text-lg text-emerald-600 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">Correct Answer!</span> <span id="explanation-text">According to Section 112 of MV Act, slowing down and waiting for pedestrians to clear the path is legally mandated.</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="mt-8 pt-6 border-t border-slate-200 flex justify-between items-center">
+                        <button onclick="resetQuiz()" class="text-slate-500 hover:text-brand-dark text-sm font-semibold flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            <span id="quiz-reset-btn">Reset Quiz</span>
+                        </button>
+                        <button id="next-question-btn" disabled onclick="nextQuizQuestion()" class="bg-brand-orange disabled:opacity-50 disabled:cursor-not-allowed hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold text-sm shadow transition">
+                            <span id="quiz-next-label">Next Question</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Success / Score Card Modal (Simulated in page) -->
+            <div id="quiz-result-card" class="hidden bg-gradient-to-br from-brand-dark to-slate-900 text-white rounded-2xl shadow-2xl p-8 text-center mt-6 border border-slate-800">
+                <div class="w-16 h-16 bg-brand-orange/10 border border-brand-orange rounded-full flex items-center justify-center mx-auto text-brand-orange text-3xl mb-4">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-2xl font-bold" id="quiz-res-title">Quiz Completed!</h3>
+                <p class="text-slate-400 text-sm mt-1" id="quiz-res-subtitle">Here is how you performed in your Maharashtra RTO Prep test.</p>
+                
+                <div class="my-6">
+                    <span class="text-5xl font-extrabold text-brand-orange" id="quiz-final-score">4 / 5</span>
+                    <p class="text-xs uppercase tracking-widest text-slate-400 mt-2 font-bold" id="quiz-final-evaluation">EXCELLENT! Ready for official exam.</p>
+                </div>
+
+                <div class="max-w-md mx-auto bg-slate-800/60 rounded-xl p-4 border border-slate-700/60 text-sm text-slate-300 mb-6">
+                    <span id="quiz-res-detail">You've answered 80% of the questions correctly. Your knowledge of Maharashtra transport safety rules is solid. Sign up today and get your actual license processing fully funded!</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center">
+                    <button onclick="resetQuiz()" class="border border-slate-600 hover:border-slate-400 text-slate-300 px-6 py-3 rounded-xl font-bold text-sm transition" id="quiz-retry-btn">Try Another Test</button>
+                    <a href="#contact" class="bg-brand-orange hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold text-sm transition shadow-lg shadow-orange-600/20" id="quiz-enroll-btn">Enroll and Get Licensed</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Fee Estimator & Selector -->
+    <section id="calculator" class="py-20 px-4 bg-slate-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Calculator Inputs Left -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-brand-orange font-bold text-sm uppercase tracking-wide">Custom Configurator</span>
+                        <h2 class="text-3xl font-extrabold text-brand-dark" id="calc-title">Customize Your Package & Fees</h2>
+                        <p class="text-slate-500 mt-2" id="calc-desc">Calculate the perfect tuition package based on your chosen vehicle, training days, pick-up options, and RTO processing desires.</p>
+                    </div>
+
+                    <!-- Config Panel -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200/60 space-y-6">
+                        <!-- Vehicle Selection -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2" id="calc-vehicle-label">Step 1: Vehicle & Transmission Type</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button onclick="updateVehicleConfig('car-manual', 5500)" id="btn-v-1" class="border-2 border-brand-orange bg-orange-50/50 p-3 rounded-xl text-center flex flex-col items-center justify-center transition">
+                                    <i class="fa-solid fa-car text-brand-orange text-lg mb-1"></i>
+                                    <span class="block text-xs font-bold text-brand-dark">Car Manual</span>
+                                </button>
+                                <button onclick="updateVehicleConfig('car-auto', 6500)" id="btn-v-2" class="border border-slate-200 hover:border-brand-orange p-3 rounded-xl text-center flex flex-col items-center justify-center transition">
+                                    <i class="fa-solid fa-bolt text-slate-500 text-lg mb-1"></i>
+                                    <span class="block text-xs font-bold text-slate-600">Car Automatic</span>
+                                </button>
+                                <button onclick="updateVehicleConfig('two-wheeler', 3000)" id="btn-v-3" class="border border-slate-200 hover:border-brand-orange p-3 rounded-xl text-center flex flex-col items-center justify-center transition">
+                                    <i class="fa-solid fa-motorcycle text-slate-500 text-lg mb-1"></i>
+                                    <span class="block text-xs font-bold text-slate-600">Two Wheeler</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Training Duration Days Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold uppercase text-slate-500" id="calc-days-label">Step 2: Training Duration (Days)</label>
+                                <span class="text-sm font-extrabold text-brand-orange" id="calc-days-indicator">15 Days Practical</span>
+                            </div>
+                            <input type="range" id="days-slider" min="10" max="30" value="15" step="5" oninput="updateDaysConfig(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-orange">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-bold">
+                                <span>10 DAYS (EXPRESS)</span>
+                                <span>15 DAYS (STANDARD)</span>
+                                <span>20 DAYS (POPULAR)</span>
+                                <span>30 DAYS (COMPLETE PRO)</span>
+                            </div>
+                        </div>
+
+                        <!-- Pick up and Drop Options -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2" id="calc-service-label">Step 3: Home Pickup Service</label>
+                            <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-brand-orange">
+                                        <i class="fa-solid fa-map-pin"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-slate-800" id="calc-serv-title">Doorstep Pick & Drop Service</span>
+                                        <span class="text-[10px] text-slate-400" id="calc-serv-subtitle">Instuctor picks you up from home/office</span>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="pickup-toggle" onchange="updatePickupConfig(this.checked)" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:width-5 after:transition-all peer-checked:bg-brand-orange"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Government RTO Official Licensing Services -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2" id="calc-rto-label">Step 4: Official RTO License Assistance</label>
+                            <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-brand-orange">
+                                        <i class="fa-solid fa-passport"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-slate-800" id="calc-rto-title">Include RTO End-to-End Filing</span>
+                                        <span class="text-[10px] text-slate-400" id="calc-rto-subtitle">We pay exam fee & manage test slot scheduling</span>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="rto-toggle" onchange="updateRTOConfig(this.checked)" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:width-5 after:transition-all peer-checked:bg-brand-orange"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Pricing Dashboard Right -->
+                <div class="lg:col-span-6 bg-brand-dark text-white rounded-2xl p-6 md:p-8 shadow-2xl relative border border-slate-800 flex flex-col justify-between h-full min-h-[460px]">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+                            <span class="text-slate-400 font-medium text-sm" id="calc-rec-title">Summary of Custom Package</span>
+                            <span class="text-xs bg-brand-orange/20 text-brand-orange px-2.5 py-1 rounded-md font-bold uppercase tracking-wide">Live Estimate</span>
+                        </div>
+
+                        <!-- Pricing Table/List breakdown -->
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400" id="breakdown-v-label">Base vehicle program:</span>
+                                <span class="font-bold text-slate-200" id="breakdown-v-val">Car Manual Training</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400" id="breakdown-days-label">Adjusted duration factor:</span>
+                                <span class="font-bold text-slate-200" id="breakdown-days-val">15 Days (x1.0)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400" id="breakdown-pick-label">Home Pickup & Drop service:</span>
+                                <span class="font-bold text-slate-200" id="breakdown-pick-val">Excluded (Self Arrival)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400" id="breakdown-rto-label">RTO Licensing End-to-End service:</span>
+                                <span class="font-bold text-emerald-400" id="breakdown-rto-val">Included (+₹1,500)</span>
+                            </div>
+                            <div class="flex justify-between pt-4 border-t border-slate-800">
+                                <span class="text-xs text-slate-400">Taxes, Study Material & Mock Tests:</span>
+                                <span class="font-bold text-emerald-400 text-xs">FREE / INCLUDED</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 mt-6 border-t border-slate-800">
+                        <!-- Huge Price display -->
+                        <div class="flex justify-between items-baseline mb-6">
+                            <span class="text-slate-400 text-sm font-semibold" id="calc-est-total-label">Estimated Grand Total:</span>
+                            <div class="text-right">
+                                <span class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-yellow-400" id="calc-final-price">₹7,000</span>
+                                <p class="text-[10px] text-slate-500 mt-1" id="calc-price-disclaimer">Includes learning & permanent license slots support</p>
+                            </div>
+                        </div>
+
+                        <a href="#contact" onclick="applyCalculatedPackage()" class="w-full block bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-center font-bold py-4 rounded-xl shadow-lg shadow-orange-600/20 transition transform hover:-translate-y-0.5" id="calc-apply-btn">
+                            Proceed to Book This Plan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Portal Mock Showcase Section -->
+    <section id="portal" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-block">Exclusive Feature</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark" id="portal-title">Modern Progress Tracking App</h2>
+                <p class="text-slate-500 mt-2" id="portal-desc">We are Maharashtra's only driving school with a student app! Track your learning days, RTO application milestones, and driving grading.</p>
+            </div>
+
+            <!-- Demo Portal Panel -->
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Portal Side Navigation -->
+                <div class="lg:col-span-3 bg-slate-900 text-white p-6 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <img src="https://placehold.co/100x100/ea580c/ffffff?text=RP" alt="Student Profile" class="w-12 h-12 rounded-full border border-slate-700 object-cover">
+                            <div>
+                                <h4 class="font-bold text-sm">Rajesh Patwardhan</h4>
+                                <span class="text-[10px] text-brand-orange font-bold uppercase">Active Student (MH-12)</span>
+                            </div>
+                        </div>
+                        <nav class="space-y-1">
+                            <a href="#portal" class="block bg-slate-800 px-4 py-2.5 rounded-lg text-xs font-bold text-brand-orange flex items-center space-x-2">
+                                <i class="fa-solid fa-chart-line"></i> <span>Training Dashboard</span>
+                            </a>
+                            <a href="#portal" class="block hover:bg-slate-800 px-4 py-2.5 rounded-lg text-xs text-slate-400 hover:text-white font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-calendar-days"></i> <span>Scheduled Sessions</span>
+                            </a>
+                            <a href="#portal" class="block hover:bg-slate-800 px-4 py-2.5 rounded-lg text-xs text-slate-400 hover:text-white font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-id-card"></i> <span>RTO License Status</span>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="p-3 bg-slate-800/50 rounded-lg text-[10px] text-slate-400 leading-relaxed border border-slate-800/80">
+                        <span class="font-bold text-slate-300 block mb-1">Assigned Instructor:</span>
+                        <span>Mr. Santosh Shinde (8 Yrs Exp)<br>Mob: +91 91234 56789</span>
+                    </div>
+                </div>
+
+                <!-- Portal Main content -->
+                <div class="lg:col-span-9 p-6 md:p-8 space-y-8 bg-white">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center space-y-4 sm:space-y-0">
+                        <div>
+                            <span class="text-xs text-slate-400 font-bold uppercase">Welcome Back, Rajesh!</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-brand-dark">Daily Progress & Scoresheet</h3>
+                        </div>
+                        <div class="bg-orange-50 border border-brand-orange/20 text-brand-orange text-xs px-4 py-2 rounded-xl flex items-center space-x-2">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
+                            </span>
+                            <span class="font-bold">Next Session: Tomorrow 7:30 AM</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Cards grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1: Driving Days -->
+                        <div class="bg-slate-50 border border-slate-100 p-5 rounded-xl shadow-sm space-y-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Days Completed</span>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-4xl font-extrabold text-brand-dark">12 <span class="text-lg font-normal text-slate-400">/ 20</span></span>
+                                <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">60%</span>
+                            </div>
+                            <!-- Small Progress bar -->
+                            <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2">
+                                <div class="bg-brand-orange h-1.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: RTO Stage -->
+                        <div class="bg-slate-50 border border-slate-100 p-5 rounded-xl shadow-sm space-y-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase">RTO License Stage</span>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-extrabold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg">Learning Issued</span>
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+                            </div>
+                            <span class="text-[10px] text-slate-400 block">Permanent License Slot booked for 18th June.</span>
+                        </div>
+
+                        <!-- Card 3: Grade Average -->
+                        <div class="bg-slate-50 border border-slate-100 p-5 rounded-xl shadow-sm space-y-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Overall Skill Score</span>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-4xl font-extrabold text-emerald-600">Grade A</span>
+                                <span class="text-xs font-bold text-slate-500">Avg 8.8 / 10</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 block">Calculated from 6 critical driving metrics.</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Grade Details Breakdown -->
+                    <div>
+                        <h4 class="text-sm font-bold text-brand-dark mb-4 border-b border-slate-100 pb-2">Skill Area Grading Report</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Skill 1 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-600">Clutch Control (Slope Trial)</span>
+                                    <span class="text-slate-800">8.5 / 10</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-brand-orange h-full rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 2 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-600">Parallel Parking Precision</span>
+                                    <span class="text-slate-800">7.2 / 10</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-brand-orange h-full rounded-full" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 3 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-600">Reverse Track Navigation</span>
+                                    <span class="text-slate-800">9.0 / 10</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-brand-orange h-full rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 4 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-600">Traffic Sign Awareness</span>
+                                    <span class="text-slate-800">9.5 / 10</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-brand-orange h-full rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RTO Branches & Map Section -->
+    <section class="py-16 px-4 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-dark" id="rto-branches-title">Our Authorized Maharashtra RTO Branches</h2>
+                <p class="text-slate-500 mt-2" id="rto-branches-subtitle">We manage full paperwork and licensing examinations across key RTO limits in Maharashtra.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Branch Pune -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 hover-lift">
+                    <span class="text-xs bg-orange-100 text-brand-orange px-3 py-1 rounded-full font-bold">MH-12 Pune</span>
+                    <h4 class="font-bold text-slate-800 text-lg">Pune RTO Office</h4>
+                    <p class="text-xs text-slate-500">Phule Nagar, Alandi Rd, Yerawada, Pune, Maharashtra 411006</p>
+                    <span class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Daily simulator available</span>
+                </div>
+                <!-- Branch Mumbai South -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 hover-lift">
+                    <span class="text-xs bg-orange-100 text-brand-orange px-3 py-1 rounded-full font-bold">MH-01 South Mumbai</span>
+                    <h4 class="font-bold text-slate-800 text-lg">Tardeo RTO Office</h4>
+                    <p class="text-xs text-slate-500">Old Bodyguard Lane, Tulsiwadi, Tardeo, Mumbai, Maharashtra 400034</p>
+                    <span class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Special Sedan tracks</span>
+                </div>
+                <!-- Branch Nashik -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 hover-lift">
+                    <span class="text-xs bg-orange-100 text-brand-orange px-3 py-1 rounded-full font-bold">MH-15 Nashik</span>
+                    <h4 class="font-bold text-slate-800 text-lg">Nashik RTO Office</h4>
+                    <p class="text-xs text-slate-500">Peth Rd, Panchavati, Nashik, Maharashtra 422003</p>
+                    <span class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Custom track trials</span>
+                </div>
+                <!-- Branch Mumbai West -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 hover-lift">
+                    <span class="text-xs bg-orange-100 text-brand-orange px-3 py-1 rounded-full font-bold">MH-02 Mumbai West</span>
+                    <h4 class="font-bold text-slate-800 text-lg">Andheri RTO Office</h4>
+                    <p class="text-xs text-slate-500">D.N. Nagar, Andheri West, Mumbai, Maharashtra 400053</p>
+                    <span class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Night slots active</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-brand-dark" id="faq-title">Frequently Asked Questions</h2>
+                <p class="text-slate-500 mt-2" id="faq-desc">Have queries about driving training or Maharashtra RTO procedures? Read on.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ item 1 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFAQ(1)" class="w-full text-left px-6 py-5 bg-slate-50 hover:bg-slate-100/80 font-bold text-slate-800 flex justify-between items-center">
+                        <span id="faq1-q">What documents do I need for a Maharashtra Learning License?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-slate-600 text-sm leading-relaxed">
+                        To apply for a learning license under any MH RTO, you require Aadhaar Card (linked with mobile number), Address proof, Age proof (School certificate/PAN Card), and Medical Form 1A (which our staff can arrange with authorized doctors).
+                    </div>
+                </div>
+
+                <!-- FAQ item 2 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFAQ(2)" class="w-full text-left px-6 py-5 bg-slate-50 hover:bg-slate-100/80 font-bold text-slate-800 flex justify-between items-center">
+                        <span id="faq2-q">Do you provide separate cars and female instructors for ladies?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-slate-600 text-sm leading-relaxed">
+                        Yes, absolutely! We offer special ladies batches with certified female driving instructors and guaranteed security. Home pick-up is provided directly from your doorstep.
+                    </div>
+                </div>
+
+                <!-- FAQ item 3 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFAQ(3)" class="w-full text-left px-6 py-5 bg-slate-50 hover:bg-slate-100/80 font-bold text-slate-800 flex justify-between items-center">
+                        <span id="faq3-q">What happens if I fail the RTO practical driving test?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-slate-600 text-sm leading-relaxed">
+                        Don't worry! In the rare case you do not clear, we provide 2 extra refresh training sessions on the actual RTO test tracks and reschedule your slot with no additional consultation fee. Only actual government fees need to be paid.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Contact Form Section -->
+    <section id="contact" class="py-20 px-4 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Info Panel Left -->
+                <div class="lg:col-span-5 bg-slate-900 text-white p-8 md:p-12 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <span class="text-brand-orange text-xs font-bold uppercase tracking-widest">Connect With Us</span>
+                        <h2 class="text-3xl font-extrabold font-display leading-tight" id="cnt-heading">Let's Get You Behind the Wheel!</h2>
+                        <p class="text-slate-400 text-sm" id="cnt-subheading">Visit any of our offices or fill the contact form. Our counselor will customize your driving calendar within 2 hours.</p>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-brand-orange text-lg"></i>
+                            <span>+91 98765 43210 / +91 98765 43211</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-brand-orange text-lg"></i>
+                            <span>booking@sahyadridriving.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-clock text-brand-orange text-lg"></i>
+                            <span id="cnt-hours">Mon - Sun: 7:00 AM to 9:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-800">
+                        <span class="text-xs text-slate-500 block mb-3 uppercase font-bold">Follow Our Success</span>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-youtube text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Panel Right -->
+                <div class="lg:col-span-7 p-8 md:p-12 space-y-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-brand-dark" id="cnt-form-title">Book Your Slot or Request Info</h3>
+                    <p class="text-sm text-slate-500" id="cnt-form-subtitle">Choose your timing and let our counselors configure the program for you.</p>
+
+                    <form id="master-contact-form" onsubmit="handleMasterSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-master-name">Your Name</label>
+                                <input type="text" id="m-name" required placeholder="Name" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-master-phone">Mobile Number</label>
+                                <input type="tel" id="m-phone" required pattern="[0-9]{10}" placeholder="Phone (10 Digits)" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-master-package">Chosen Package</label>
+                                <select id="m-package" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm bg-white">
+                                    <option value="Hatchback Mastery">Hatchback Mastery (Manual) - ₹5,500</option>
+                                    <option value="Sedan & SUV">Sedan & SUV (Auto / Manual) - ₹7,500</option>
+                                    <option value="Ultimate Combo">Ultimate Combo (Car + Bike) - ₹9,000</option>
+                                    <option value="Custom Estimator Plan" selected>Custom Configured Plan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-master-time">Preferred Slot Time</label>
+                                <select id="m-time" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm bg-white">
+                                    <option id="t-1" value="morning">Early Morning (7:00 AM - 10:00 AM)</option>
+                                    <option id="t-2" value="afternoon">Afternoon Session (12:00 PM - 3:00 PM)</option>
+                                    <option id="t-3" value="evening" selected>Late Evening (5:00 PM - 8:00 PM)</option>
+                                    <option id="t-4" value="weekend">Saturdays & Sundays Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1" id="lbl-master-msg">Additional Requirements (e.g., home address)</label>
+                            <textarea id="m-message" rows="3" placeholder="Specify if you require doorstep pickup address or female instructor..." class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-orange text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-4 rounded-lg shadow-md transition transform hover:scale-[1.01]" id="btn-master-submit">
+                            Confirm and Submit Booking Info
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-brand-dark text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-slate-800 pb-12">
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="h-10 w-10 bg-brand-orange rounded-lg flex items-center justify-center text-white text-lg font-bold shadow">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold font-display tracking-tight text-white" id="foot-title">SAHYADRI</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-brand-orange font-bold">Motor Training School</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed" id="foot-desc">
+                    Authorized and trusted training center assisting thousands of students across Maharashtra to become skilled, legal, and defensive drivers.
+                </p>
+                <p class="text-[10px] text-slate-500">Government License No: MH-12/MTR/4820</p>
+            </div>
+
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="font-bold text-sm tracking-widest text-slate-300 uppercase">Quick Actions</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="#test" class="hover:text-brand-orange transition">Practice Maharashtra RTO Mock Papers</a></li>
+                    <li><a href="#calculator" class="hover:text-brand-orange transition">Calculate Your Program Tuition Fees</a></li>
+                    <li><a href="#portal" class="hover:text-brand-orange transition">Mock Student App Portal Demo</a></li>
+                    <li><a href="#packages" class="hover:text-brand-orange transition">Download Driving Course Syllabus</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="font-bold text-sm tracking-widest text-slate-300 uppercase">RTO Legal Resources</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a target="_blank" href="https://sarathi.parivahan.gov.in" class="hover:text-brand-orange transition">Sarathi Parivahan Official Link</a></li>
+                    <li><a href="#test" class="hover:text-brand-orange transition">Road signs & Mandatory Markings List</a></li>
+                    <li><a href="#faq" class="hover:text-brand-orange transition">Documents checklist for Driving License</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2 space-y-4">
+                <h4 class="font-bold text-sm tracking-widest text-slate-300 uppercase">Security Badge</h4>
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/60 flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-brand-orange text-lg"></i>
+                    <span class="text-[10px] text-slate-300 font-semibold uppercase leading-tight">100% Encrypted & Safe Payments</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-slate-500">
+            <span id="foot-copyright">© 2026 Sahyadri Motor Training Academy Maharashtra. All Rights Reserved.</span>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Terms of Service</a>
+                <a href="#" class="hover:underline">RTO Maharashtra Guidelines</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Toast Message Box (Custom notification instead of blocky alerts) -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out max-w-sm bg-brand-dark text-white border border-slate-700 p-4 rounded-xl shadow-2xl flex items-start space-x-3">
+        <div class="p-1.5 bg-emerald-500 text-white rounded-lg" id="toast-icon">
+            <i class="fa-solid fa-circle-check text-sm"></i>
+        </div>
+        <div>
+            <h5 class="font-bold text-xs" id="toast-title">Message Received!</h5>
+            <p class="text-[10px] text-slate-300 mt-1 leading-snug" id="toast-msg">Our coordinator will contact you shortly.</p>
+        </div>
+        <button onclick="dismissToast()" class="text-slate-500 hover:text-white"><i class="fa-solid fa-xmark text-xs"></i></button>
+    </div>
+
+    <!-- MASTER LOGIC & SCRIPTS -->
+    <script>
+        // Language Database
+        const langData = {
+            en: {
+                navHome: "Home",
+                navPackages: "Packages",
+                navQuiz: "RTO Mock Test",
+                navCalc: "Fee Calculator",
+                navPortal: "Student Dashboard",
+                navBookBtn: "Book Now",
+                heroBadge: "ISO 9001:2015 & Government RTO Approved Academy",
+                heroHeading: 'Drive with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-500 to-yellow-400">Confidence</span>, Drive Safely!',
+                heroSubheading: "Master the art of driving with Maharashtra's most trusted training school. Certified instructors, modern dual-controlled vehicles, and free RTO learning license prep.",
+                feat1: "Home Pickup & Drop",
+                feat2: "Modern Simulator Training",
+                feat3: "Special Ladies Batches",
+                feat4: "Dual-Controlled Safe Cars",
+                heroBtnPrimary: "Book Free Demo",
+                heroBtnSecondary: "Practice RTO Mock Exam",
+                formHeading: "Request Callback / Apply",
+                formSubheading: "Fill in details to get our fee brochures and package customized.",
+                lblFullname: "Full Name",
+                lblPhone: "Mobile Number",
+                lblRTO: "Select Branch (RTO)",
+                lblCourse: "Course Type",
+                btnSubmitLead: "Send Callback Request",
+                stat1: "Students Certified",
+                stat2: "RTO Test Pass Rate",
+                stat3: "Combined Experience",
+                stat4: "Dual-Control Vehicles",
+                sectionPackagesTitle: "Our Premium Training Packages",
+                sectionPackagesSubtitle: "Choose a schedule that suits you. From budget-friendly standard programs to comprehensive license assistance courses.",
+                pkg1Title: "Hatchback Mastery (Manual)",
+                pkg1Desc: "Perfect for beginners driving Swift, i10, or WagonR.",
+                pkg2Title: "Sedan & SUV (Auto / Manual)",
+                pkg2Desc: "Learn automatic transmission & larger vehicle controls (Honda City / Creta).",
+                pkg3Title: "Ultimate Combo (Car + Bike)",
+                pkg3Desc: "The ultimate package to obtain both 4-wheeler and 2-wheeler licenses.",
+                rtoAppTitle: "Free RTO Maharashtra Mock Test",
+                rtoAppSubtitle: "Crack your official Learning License exam on the first attempt. Practice actual Indian RTO questions below!",
+                quizResetBtn: "Reset Quiz",
+                quizNextLabel: "Next Question",
+                quizResTitle: "Quiz Completed!",
+                quizResSubtitle: "Here is how you performed in your Maharashtra RTO Prep test.",
+                quizRetryBtn: "Try Another Test",
+                quizEnrollBtn: "Enroll and Get Licensed",
+                calcTitle: "Customize Your Package & Fees",
+                calcDesc: "Calculate the perfect tuition package based on your chosen vehicle, training days, pick-up options, and RTO processing desires.",
+                calcVehicleLabel: "Step 1: Vehicle & Transmission Type",
+                calcDaysLabel: "Step 2: Training Duration (Days)",
+                calcServiceLabel: "Step 3: Home Pickup Service",
+                calcRtoLabel: "Step 4: Official RTO License Assistance",
+                calcEstTotalLabel: "Estimated Grand Total:",
+                calcApplyBtn: "Proceed to Book This Plan",
+                portalTitle: "Modern Progress Tracking App",
+                portalDesc: "We are Maharashtra's only driving school with a student app! Track your learning days, RTO application milestones, and driving grading.",
+                rtoBranchesTitle: "Our Authorized Maharashtra RTO Branches",
+                rtoBranchesSubtitle: "We manage full paperwork and licensing examinations across key RTO limits in Maharashtra.",
+                faqTitle: "Frequently Asked Questions",
+                faqDesc: "Have queries about driving training or Maharashtra RTO procedures? Read on.",
+                cntHeading: "Let's Get You Behind the Wheel!",
+                cntSubheading: "Visit any of our offices or fill the contact form. Our counselor will customize your driving calendar within 2 hours.",
+                cntFormTitle: "Book Your Slot or Request Info",
+                cntFormSubtitle: "Choose your timing and let our counselors configure the program for you."
+            },
+            mr: {
+                navHome: "मुख्यपृष्ठ",
+                navPackages: "पॅकेजेस",
+                navQuiz: "RTO मॉक टेस्ट",
+                navCalc: "शुल्क कॅल्क्युलेटर",
+                navPortal: "विद्यार्थी डॅशबोर्ड",
+                navBookBtn: "नोंदणी करा",
+                heroBadge: "ISO 9001:2015 आणि शासनमान्य RTO प्रमाणित अकादमी",
+                heroHeading: 'आत्मविश्वासाने <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-500 to-yellow-400">गाडी चालवा</span>, सुरक्षित राहा!',
+                heroSubheading: "महाराष्ट्रातील सर्वात विश्वासू मोटर ड्रायव्हिंग स्कूलसह कार चालवायला शिका. अनुभवी शिक्षक, सुरक्षित वाहने आणि मोफत RTO लायसन्स मार्गदर्शन.",
+                feat1: "घरून पिकअप आणि ड्रॉप सुविधा",
+                feat2: "आधुनिक सिम्युलेटर ट्रेनिंग",
+                feat3: "महिलांसाठी खास स्वतंत्र बॅचेस",
+                feat4: "ड्युअल-कंट्रोल सुरक्षित गाड्या",
+                heroBtnPrimary: "मोफत डेमो बुक करा",
+                heroBtnSecondary: "RTO परीक्षा सराव करा",
+                formHeading: "अधिक माहिती मिळवा",
+                formSubheading: "कॉल बॅक मिळवण्यासाठी आणि फी समजून घेण्यासाठी तुमची माहिती भरा.",
+                lblFullname: "पूर्ण नाव",
+                lblPhone: "मोबाईल नंबर",
+                lblRTO: "जवळची शाखा (RTO)",
+                lblCourse: "कोर्स प्रकार",
+                btnSubmitLead: "संपर्क विनंती पाठवा",
+                stat1: "यशस्वी विद्यार्थी",
+                stat2: "RTO परीक्षा उत्तीर्ण दर",
+                stat3: "वर्षांचा दांडगा अनुभव",
+                stat4: "ड्युअल-कंट्रोल गाड्या",
+                sectionPackagesTitle: "आमचे प्रीमियम ड्रायव्हिंग पॅकेजेस",
+                sectionPackagesSubtitle: "तुमच्या गरजेनुसार योग्य वेळापत्रक निवडा. स्वस्त बजेट प्लॅन्सपासून ते लायसन्स असिस्टन्स कोर्सेसपर्यंत.",
+                pkg1Title: "हॅचबॅक मास्टरी (मॅन्युअल)",
+                pkg1Desc: "नवीन ड्रायव्हर्ससाठी स्विफ्ट, i10 किंवा वॅगनआर गाडीवर परिपूर्ण शिक्षण.",
+                pkg2Title: "सेडान आणि SUV (ऑटो/मॅन्युअल)",
+                pkg2Desc: "ऑटोमॅटिक ट्रान्समिशन आणि मोठी वाहने चालवायला शिका (होंडा सिटी / क्रेटा).",
+                pkg3Title: "अल्टिमेट कॉम्बो (कार + बाईक)",
+                pkg3Desc: "४-व्हीलर आणि २-व्हीलर दोन्ही प्रकारच्या लायसन्ससाठी सर्वोत्तम पॅकेज.",
+                rtoAppTitle: "मोफत RTO महाराष्ट्र मॉक टेस्ट",
+                rtoAppSubtitle: "तुमची अधिकृत लर्निंग लायसन्स परीक्षा पहिल्याच प्रयत्नात उत्तीर्ण करा. सराव प्रश्न सोडवा!",
+                quizResetBtn: "पुन्हा सुरू करा",
+                quizNextLabel: "पुढचा प्रश्न",
+                quizResTitle: "चाचणी पूर्ण झाली!",
+                quizResSubtitle: "तुम्ही महाराष्ट्र RTO मॉक टेस्टमध्ये मिळवलेले गुण खालीलप्रमाणे आहेत.",
+                quizRetryBtn: "पुन्हा प्रयत्न करा",
+                quizEnrollBtn: "प्रवेश घ्या आणि लायसन्स मिळवा",
+                calcTitle: "तुमचे स्वतःचे शुल्क ठरवा",
+                calcDesc: "गाडीचा प्रकार, प्रशिक्षणाचे दिवस आणि RTO सेवा निवडून तुमचे सानुकूलित शुल्क मोजा.",
+                calcVehicleLabel: "पायरी १: वाहन आणि गिअर प्रकार",
+                calcDaysLabel: "पायरी २: प्रशिक्षणाचे दिवस",
+                calcServiceLabel: "पायरी ३: घरपोच पिकअप सेवा",
+                calcRtoLabel: "पायरी ४: अधिकृत RTO लायसन्स प्रक्रिया",
+                calcEstTotalLabel: "अंदाजे एकूण शुल्क:",
+                calcApplyBtn: "हा प्लॅन बुक करण्यासाठी पुढे जा",
+                portalTitle: "आधुनिक विद्यार्थी ॲप",
+                portalDesc: "महाराष्ट्रातील पहिले आणि एकमेव ड्रायव्हिंग स्कूल जेथे विद्यार्थी रोजचे प्रगतीचे रेकॉर्ड आणि गुणांकन पाहू शकतात.",
+                rtoBranchesTitle: "आमच्या अधिकृत आर.टी.ओ शाखा",
+                rtoBranchesSubtitle: "आम्ही महाराष्ट्रातील सर्व प्रमुख आर.टी.ओ कार्यालयांमधील कागदपत्रे आणि परीक्षांचे व्यवस्थापन करतो.",
+                faqTitle: "वारंवार विचारले जाणारे प्रश्न",
+                faqDesc: "ड्रायव्हिंग आणि लायसन्स प्रक्रियेबद्दल तुमच्या मनातील प्रश्नांची उत्तरे शोधा.",
+                cntHeading: "चला, गाडी चालवायला शिकूया!",
+                cntSubheading: "आमच्या शाखेला भेट द्या किंवा हा फॉर्म भरा. आमचे मार्गदर्शक २ तासांच्या आत तुम्हाला संपर्क करतील.",
+                cntFormTitle: "तुमची वेळ आणि बॅच निश्चित करा",
+                cntFormSubtitle: "तुम्हाला सोयीची असणारी वेळ निवडून फॉर्म सबमिट करा."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle Language Buttons
+            document.getElementById('btn-en').className = lang === 'en' ? 'px-2 py-0.5 rounded font-bold bg-brand-orange text-white' : 'px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition';
+            document.getElementById('btn-mr').className = lang === 'mr' ? 'px-2 py-0.5 rounded font-bold bg-brand-orange text-white' : 'px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition';
+
+            // Translate Static UI Elements
+            document.getElementById('nav-home').textContent = langData[lang].navHome;
+            document.getElementById('nav-packages').textContent = langData[lang].navPackages;
+            document.getElementById('nav-quiz').textContent = langData[lang].navQuiz;
+            document.getElementById('nav-calc').textContent = langData[lang].navCalc;
+            document.getElementById('nav-portal').textContent = langData[lang].navPortal;
+            document.getElementById('nav-book-btn').textContent = langData[lang].navBookBtn;
+
+            document.getElementById('m-nav-home').textContent = langData[lang].navHome;
+            document.getElementById('m-nav-packages').textContent = langData[lang].navPackages;
+            document.getElementById('m-nav-quiz').textContent = langData[lang].navQuiz;
+            document.getElementById('m-nav-calc').textContent = langData[lang].navCalc;
+            document.getElementById('m-nav-portal').textContent = langData[lang].navPortal;
+            document.getElementById('m-nav-book').textContent = langData[lang].navBookBtn;
+
+            document.getElementById('hero-badge').textContent = langData[lang].heroBadge;
+            document.getElementById('hero-heading').innerHTML = langData[lang].heroHeading;
+            document.getElementById('hero-subheading').textContent = langData[lang].heroSubheading;
+
+            document.getElementById('feat-1').textContent = langData[lang].feat1;
+            document.getElementById('feat-2').textContent = langData[lang].feat2;
+            document.getElementById('feat-3').textContent = langData[lang].feat3;
+            document.getElementById('feat-4').textContent = langData[lang].feat4;
+
+            document.getElementById('hero-btn-primary').textContent = langData[lang].heroBtnPrimary;
+            document.getElementById('hero-btn-secondary').textContent = langData[lang].heroBtnSecondary;
+
+            document.getElementById('form-heading').textContent = langData[lang].formHeading;
+            document.getElementById('form-subheading').textContent = langData[lang].formSubheading;
+            document.getElementById('lbl-fullname').textContent = langData[lang].lblFullname;
+            document.getElementById('lbl-phone').textContent = langData[lang].lblPhone;
+            document.getElementById('lbl-rto').textContent = langData[lang].lblRTO;
+            document.getElementById('lbl-course').textContent = langData[lang].lblCourse;
+            document.getElementById('btn-submit-lead').innerHTML = `<i class="fa-solid fa-paper-plane mr-2"></i> ${langData[lang].btnSubmitLead}`;
+
+            document.getElementById('stat-1').textContent = langData[lang].stat1;
+            document.getElementById('stat-2').textContent = langData[lang].stat2;
+            document.getElementById('stat-3').textContent = langData[lang].stat3;
+            document.getElementById('stat-4').textContent = langData[lang].stat4;
+
+            document.getElementById('section-packages-title').textContent = langData[lang].sectionPackagesTitle;
+            document.getElementById('section-packages-subtitle').textContent = langData[lang].sectionPackagesSubtitle;
+            document.getElementById('pkg1-title').textContent = langData[lang].pkg1Title;
+            document.getElementById('pkg1-desc').textContent = langData[lang].pkg1Desc;
+            document.getElementById('pkg2-title').textContent = langData[lang].pkg2Title;
+            document.getElementById('pkg2-desc').textContent = langData[lang].pkg2Desc;
+            document.getElementById('pkg3-title').textContent = langData[lang].pkg3Title;
+            document.getElementById('pkg3-desc').textContent = langData[lang].pkg3Desc;
+
+            document.getElementById('rto-app-title').textContent = langData[lang].rtoAppTitle;
+            document.getElementById('rto-app-subtitle').textContent = langData[lang].rtoAppSubtitle;
+            document.getElementById('quiz-reset-btn').textContent = langData[lang].quizResetBtn;
+            document.getElementById('quiz-next-label').textContent = langData[lang].quizNextLabel;
+            document.getElementById('quiz-res-title').textContent = langData[lang].quizResTitle;
+            document.getElementById('quiz-res-subtitle').textContent = langData[lang].quizResSubtitle;
+            document.getElementById('quiz-retry-btn').textContent = langData[lang].quizRetryBtn;
+            document.getElementById('quiz-enroll-btn').textContent = langData[lang].quizEnrollBtn;
+
+            document.getElementById('calc-title').textContent = langData[lang].calcTitle;
+            document.getElementById('calc-desc').textContent = langData[lang].calcDesc;
+            document.getElementById('calc-vehicle-label').textContent = langData[lang].calcVehicleLabel;
+            document.getElementById('calc-days-label').textContent = langData[lang].calcDaysLabel;
+            document.getElementById('calc-service-label').textContent = langData[lang].calcServiceLabel;
+            document.getElementById('calc-rto-label').textContent = langData[lang].calcRtoLabel;
+            document.getElementById('calc-est-total-label').textContent = langData[lang].calcEstTotalLabel;
+            document.getElementById('calc-apply-btn').textContent = langData[lang].calcApplyBtn;
+
+            document.getElementById('portal-title').textContent = langData[lang].portalTitle;
+            document.getElementById('portal-desc').textContent = langData[lang].portalDesc;
+
+            document.getElementById('rto-branches-title').textContent = langData[lang].rtoBranchesTitle;
+            document.getElementById('rto-branches-subtitle').textContent = langData[lang].rtoBranchesSubtitle;
+
+            document.getElementById('faq-title').textContent = langData[lang].faqTitle;
+            document.getElementById('faq-desc').textContent = langData[lang].faqDesc;
+
+            document.getElementById('cnt-heading').textContent = langData[lang].cntHeading;
+            document.getElementById('cnt-subheading').textContent = langData[lang].cntSubheading;
+            document.getElementById('cnt-form-title').textContent = langData[lang].cntFormTitle;
+            document.getElementById('cnt-form-subtitle').textContent = langData[lang].cntFormSubtitle;
+
+            // Rerender active quiz question to reflect translation
+            renderQuestion();
+        }
+
+        // Mobile Menu Toggling Action
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-2xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-2xl';
+            }
+        }
+
+        // Toast Messages Notifications Utility
+        function showNotification(title, message, isSuccess = true) {
+            const toast = document.getElementById('toast-notif');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMsg.textContent = message;
+            
+            if (isSuccess) {
+                toastIcon.className = "p-1.5 bg-emerald-500 text-white rounded-lg";
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-check text-sm"></i>`;
+            } else {
+                toastIcon.className = "p-1.5 bg-rose-500 text-white rounded-lg";
+                toastIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-sm"></i>`;
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Dismiss after 4 seconds
+            setTimeout(() => {
+                dismissToast();
+            }, 5000);
+        }
+
+        function dismissToast() {
+            const toast = document.getElementById('toast-notif');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }
+
+        // Handle Quick Lead Submission
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.elements[0].value;
+            const phone = form.elements[1].value;
+            const rto = form.elements[2].value;
+            const course = form.elements[3].value;
+
+            showNotification(
+                currentLang === 'en' ? "Registration Successful!" : "नोंदणी यशस्वी!",
+                currentLang === 'en' 
+                ? `Thank you ${name}. Our representative from ${rto} RTO branch will call you back on +91 ${phone} with details.`
+                : `धन्यवाद ${name}! आमचे ${rto} आर.टी.ओ शाखेचे मार्गदर्शक तुमच्या ${phone} क्रमांकावर लवकरच संपर्क साधतील.`
+            );
+            form.reset();
+        }
+
+        // Handle Master Form Booking Submission
+        function handleMasterSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('m-name').value;
+            const phone = document.getElementById('m-phone').value;
+            const packageSel = document.getElementById('m-package').value;
+            const timeSel = document.getElementById('m-time').value;
+
+            showNotification(
+                currentLang === 'en' ? "Trial Slot Requested!" : "ट्रायल बॅच बुक केली!",
+                currentLang === 'en'
+                ? `Hi ${name}, your booking request for ${packageSel} has been registered for the ${timeSel} batch. We will SMS the booking confirmation.`
+                : `नमस्कार ${name}, तुमच्या ${packageSel} पॅकेज आणि ${timeSel} बॅचची विनंती नोंदवली गेली आहे. एसएमएसद्वारे लवकरच कन्फर्मेशन कळवले जाईल.`
+            );
+            document.getElementById('master-contact-form').reset();
+        }
+
+        // Package selections shortcut from cards
+        function selectPackage(title, price) {
+            document.getElementById('m-package').value = "Custom Estimator Plan";
+            // Populate value in custom estimator
+            if (title.includes('Manual')) {
+                updateVehicleConfig('car-manual', 5500);
+            } else if (title.includes('SUV')) {
+                updateVehicleConfig('car-auto', 6500);
+            } else {
+                updateVehicleConfig('two-wheeler', 3000);
+            }
+            
+            // Scroll smoothly to estimator so student can view customized specs
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification(
+                currentLang === 'en' ? "Package Selected!" : "पॅकेज निवडले!",
+                currentLang === 'en' ? `We loaded ${title} into our customized calculator. Check or change details below.` : `तुमचे ${title} पॅकेज यशस्वीरित्या कॅल्क्युलेटरमध्ये लोड केले आहे.`
+            );
+        }
+
+        // Apply custom calculated package button callback
+        function applyCalculatedPackage() {
+            const finalPrice = document.getElementById('calc-final-price').textContent;
+            const dropdown = document.getElementById('m-package');
+            
+            // Add custom plan to options and select it
+            const optionText = `Custom Plan (${selectedVehicleId.toUpperCase()} + RTO:${rtoAssistanceNeeded}) - ${finalPrice}`;
+            dropdown.innerHTML += `<option value="${optionText}" selected>${optionText}</option>`;
+            
+            showNotification(
+                currentLang === 'en' ? "Custom Estimate Locked!" : "अंदाज यशस्वीरित्या जोडला!",
+                currentLang === 'en' ? "Your configured plan has been imported to the main application form below. Complete details to book." : "तुमचा सानुकूलित प्लॅन खालील फॉर्ममध्ये यशस्वीरित्या जोडला गेला आहे."
+            );
+        }
+
+        // FAQs Toggling Logic
+        function toggleFAQ(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.className = 'fa-solid fa-chevron-up text-brand-orange transition-transform';
+            } else {
+                ans.classList.add('hidden');
+                icon.className = 'fa-solid fa-chevron-down transition-transform';
+            }
+        }
+
+        // RTO Quiz Database with real road safety items & Marathi support
+        const quizQuestions = [
+            {
+                q_en: "Near a pedestrian crossing, when the pedestrians are waiting to cross the road, you should:",
+                q_mr: "पादचारी मार्गाजवळ (झेब्रा क्रॉसिंग), जर पादचारी रस्ता ओलांडण्यासाठी थांबले असतील तर आपण काय कराल?",
+                options_en: [
+                    "Sound horn and proceed forward without stopping.",
+                    "Slow down, sound horn and cross as quickly as possible.",
+                    "Stop the vehicle, wait until pedestrians cross and then proceed."
+                ],
+                options_mr: [
+                    "हॉर्न वाजवून न थांबता सरळ पुढे निघून जावे.",
+                    "गाडीचा वेग कमी करावा, हॉर्न वाजवून लवकरात लवकर पुढे जावे.",
+                    "वाहन थांबवावे, पादचारी रस्ता ओलांडून जाईपर्यंत थांबावे आणि नंतर पुढे जावे."
+                ],
+                correct: 2,
+                sign: null,
+                explain_en: "According to Motor Vehicle safety rules, pedestrians have the absolute right of way on marked crossings.",
+                explain_mr: "मोटर वाहन नियमांनुसार, झेब्रा क्रॉसिंगवर पादचाऱ्यांना रस्ता ओलांडण्याचा पहिला अधिकार असतो."
+            },
+            {
+                q_en: "What does this mandatory road sign indicate?",
+                q_mr: "हा रस्ता चिन्ह काय दर्शवतो?",
+                options_en: [
+                    "One Way Road traffic",
+                    "No Entry for all motor vehicles",
+                    "Speed Limit Limitless Zone"
+                ],
+                options_mr: [
+                    "एकतर्फी वाहतूक रस्ता",
+                    "सर्व वाहनांसाठी प्रवेश बंद (नो एन्ट्री)",
+                    "वेग मर्यादा संपली"
+                ],
+                correct: 1,
+                sign: "https://placehold.co/200x200/ffffff/ea580c?text=⛔", // SVG Emoji fallback placeholder
+                explain_en: "This symbol is the universal sign for 'No Entry' or restricted access for vehicles.",
+                explain_mr: "हे चिन्ह 'प्रवेश बंद' किंवा वाहनांसाठी प्रवेश प्रतिबंधित असल्याचे दर्शवते."
+            },
+            {
+                q_en: "Overtaking another vehicle is strictly prohibited in which of the following scenarios?",
+                q_mr: "खालीलपैकी कोणत्या परिस्थितीत दुसऱ्या वाहनाला ओव्हरटेक करण्यास सक्त मनाई आहे?",
+                options_en: [
+                    "On a wide highway with clear visibility",
+                    "On narrow bridges, sharp turns, or blind curves",
+                    "When driving on a flat straight urban sector"
+                ],
+                options_mr: [
+                    "लांब आणि रुंद महामार्गावर जिथे समोरचे स्पष्ट दिसत आहे",
+                    "अरुंद पूल, वळण रस्ता किंवा डोंगर कडा वळणावर",
+                    "सपाट सरळ शहरी रस्त्यावर चालवताना"
+                ],
+                correct: 1,
+                sign: null,
+                explain_en: "Overtaking on blind spots like bridges or curves leads to heavy head-on collisions and is illegal.",
+                explain_mr: "अरुंद पूल किंवा तीव्र वळणांवर ओव्हरटेक करणे अत्यंत धोकादायक व बेकायदेशीर आहे."
+            },
+            {
+                q_en: "What does this mandatory direction sign represent?",
+                q_mr: "हे रस्ता चिन्ह काय दर्शवते?",
+                options_en: [
+                    "Compulsory Left Turn ahead",
+                    "Sharp Left Curve ahead",
+                    "Left side parking allowed only"
+                ],
+                options_mr: [
+                    "पुढे डावीकडे जाणे सक्तीचे आहे",
+                    "पुढे डावे वळण आहे",
+                    "फक्त डाव्या बाजूला पार्किंग करण्यास परवानगी"
+                ],
+                correct: 0,
+                sign: "https://placehold.co/200x200/ffffff/ea580c?text=⬅️",
+                explain_en: "A blue circular arrow pointing left implies it is compulsory to take a left turn.",
+                explain_mr: "निळ्या रंगाच्या वर्तुळातील डावीकडील बाण डावीकडे वळणे सक्तीचे असल्याचे दर्शवतो."
+            },
+            {
+                q_en: "The minimum age requirement to obtain a license for driving a transport commercial vehicle is:",
+                q_mr: "व्यावसायिक (कमर्शियल) वाहतूक वाहन चालवण्याचा परवाना मिळवण्यासाठी किमान वय किती असावे लागते?",
+                options_en: [
+                    "18 Years of Age",
+                    "20 Years of Age",
+                    "16 Years of Age with consent"
+                ],
+                options_mr: [
+                    "१८ वर्षे पूर्ण",
+                    "२० वर्षे पूर्ण",
+                    "पालकांच्या संमतीने १६ वर्षे"
+                ],
+                correct: 1,
+                sign: null,
+                explain_en: "Under the Indian Motor Vehicles Act, commercial transport licensing requires a minimum age of 20 years.",
+                explain_mr: "भारतीय मोटार वाहन कायद्यानुसार, व्यावसायिक वाहतूक परवान्यासाठी किमान वय २० वर्षे असणे अनिवार्य आहे."
+            }
+        ];
+
+        let quizCurrentIndex = 0;
+        let quizScore = 0;
+        let selectedOptionIndex = null;
+
+        function renderQuestion() {
+            if (quizCurrentIndex >= quizQuestions.length) {
+                // Show completion results screen
+                document.getElementById('question-card').classList.add('hidden');
+                document.getElementById('explanation-box').classList.add('hidden');
+                document.getElementById('next-question-btn').classList.add('hidden');
+                document.getElementById('quiz-result-card').classList.remove('hidden');
+
+                const percent = (quizScore / quizQuestions.length) * 100;
+                document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length}`;
+                
+                const evaluation = document.getElementById('quiz-final-evaluation');
+                if (percent >= 80) {
+                    evaluation.textContent = currentLang === 'en' ? "EXCELLENT! Ready for official exam." : "उत्कृष्ट! आरटीओ परीक्षेसाठी सज्ज आहात.";
+                    evaluation.className = "text-xs uppercase tracking-widest text-emerald-400 mt-2 font-bold";
+                } else if (percent >= 60) {
+                    evaluation.textContent = currentLang === 'en' ? "PASSED! Good job." : "उत्तीर्ण! खूप छान.";
+                    evaluation.className = "text-xs uppercase tracking-widest text-amber-400 mt-2 font-bold";
+                } else {
+                    evaluation.textContent = currentLang === 'en' ? "FAILED! Need Practice." : "अपयशी! सरावाची गरज आहे.";
+                    evaluation.className = "text-xs uppercase tracking-widest text-rose-400 mt-2 font-bold";
+                }
+
+                return;
+            }
+
+            // Normal rendering logic
+            document.getElementById('question-card').classList.remove('hidden');
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('next-question-btn').classList.remove('hidden');
+            document.getElementById('next-question-btn').disabled = true;
+
+            const q = quizQuestions[quizCurrentIndex];
+            
+            // Progress tracker updates
+            document.getElementById('quiz-question-indicator').textContent = currentLang === 'en' ? `Question ${quizCurrentIndex + 1} of ${quizQuestions.length}` : `प्रश्न ${quizCurrentIndex + 1} पैकी ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizCurrentIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-live-score').textContent = quizScore;
+
+            // Translate question details
+            document.getElementById('question-text').textContent = currentLang === 'en' ? q.q_en : q.q_mr;
+
+            // Render sign if exists
+            const signContainer = document.getElementById('question-sign-container');
+            if (q.sign) {
+                signContainer.classList.remove('hidden');
+                document.getElementById('question-sign-img').src = q.sign;
+            } else {
+                signContainer.classList.add('hidden');
+            }
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            const list = currentLang === 'en' ? q.options_en : q.options_mr;
+            list.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-5 py-4 rounded-xl border border-slate-200 bg-white hover:border-brand-orange hover:bg-slate-50 transition duration-150 flex items-center justify-between font-medium text-sm";
+                btn.onclick = () => selectOption(idx);
+                btn.id = `opt-btn-${idx}`;
+                btn.innerHTML = `<span>${opt}</span> <i id="circle-icon-${idx}" class="fa-regular fa-circle text-slate-300"></i>`;
+                container.appendChild(btn);
+            });
+
+            // Clean explanation panel state
+            document.getElementById('explanation-box').classList.add('hidden');
+            selectedOptionIndex = null;
+        }
+
+        function selectOption(idx) {
+            if (selectedOptionIndex !== null) return; // Prevent changing after submission
+            selectedOptionIndex = idx;
+
+            const q = quizQuestions[quizCurrentIndex];
+            const correctIdx = q.correct;
+            const nextBtn = document.getElementById('next-question-btn');
+            nextBtn.disabled = false;
+
+            // Highlights
+            const selectedBtn = document.getElementById(`opt-btn-${idx}`);
+            const correctBtn = document.getElementById(`opt-btn-${correctIdx}`);
+            
+            if (idx === correctIdx) {
+                quizScore++;
+                document.getElementById('quiz-live-score').textContent = quizScore;
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold flex items-center justify-between text-sm";
+                document.getElementById(`circle-icon-${idx}`).className = "fa-solid fa-circle-check text-emerald-600";
+            } else {
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-900 font-semibold flex items-center justify-between text-sm";
+                document.getElementById(`circle-icon-${idx}`).className = "fa-solid fa-circle-xmark text-rose-500";
+                
+                // Highlight correct option too
+                correctBtn.className = "w-full text-left px-5 py-4 rounded-xl border border-emerald-500 bg-emerald-50/50 text-emerald-900 font-medium flex items-center justify-between text-sm";
+            }
+
+            // Display explanation details
+            const expText = currentLang === 'en' ? q.explain_en : q.explain_mr;
+            document.getElementById('explanation-text').textContent = expText;
+            document.getElementById('explanation-box').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizCurrentIndex++;
+            renderQuestion();
+        }
+
+        function resetQuiz() {
+            quizCurrentIndex = 0;
+            quizScore = 0;
+            selectedOptionIndex = null;
+            renderQuestion();
+        }
+
+        // Dynamic Fee Calculator State Variables
+        let selectedVehicleId = 'car-manual';
+        let baseVehiclePrice = 5500;
+        let selectedDurationDays = 15;
+        let homePickupServiceNeeded = false;
+        let rtoAssistanceNeeded = true;
+
+        function updateVehicleConfig(id, price) {
+            selectedVehicleId = id;
+            baseVehiclePrice = price;
+
+            // Visual active changes on config buttons
+            document.getElementById('btn-v-1').className = id === 'car-manual' ? "border-2 border-brand-orange bg-orange-50/50 p-3 rounded-xl text-center flex flex-col items-center justify-center transition" : "border border-slate-200 hover:border-brand-orange p-3 rounded-xl text-center flex flex-col items-center justify-center transition";
+            document.getElementById('btn-v-2').className = id === 'car-auto' ? "border-2 border-brand-orange bg-orange-50/50 p-3 rounded-xl text-center flex flex-col items-center justify-center transition" : "border border-slate-200 hover:border-brand-orange p-3 rounded-xl text-center flex flex-col items-center justify-center transition";
+            document.getElementById('btn-v-3').className = id === 'two-wheeler' ? "border-2 border-brand-orange bg-orange-50/50 p-3 rounded-xl text-center flex flex-col items-center justify-center transition" : "border border-slate-200 hover:border-brand-orange p-3 rounded-xl text-center flex flex-col items-center justify-center transition";
+
+            recalculateCustomFees();
+        }
+
+        function updateDaysConfig(val) {
+            selectedDurationDays = parseInt(val);
+            document.getElementById('calc-days-indicator').textContent = `${selectedDurationDays} Days Practical`;
+            recalculateCustomFees();
+        }
+
+        function updatePickupConfig(checked) {
+            homePickupServiceNeeded = checked;
+            recalculateCustomFees();
+        }
+
+        function updateRTOConfig(checked) {
+            rtoAssistanceNeeded = checked;
+            recalculateCustomFees();
+        }
+
+        function recalculateCustomFees() {
+            // Calculate scale factor based on training days duration
+            // 15 days is standard baseline. Multipliers: 10 days = 0.8x, 15 days = 1.0x, 20 days = 1.25x, 30 days = 1.6x
+            let durationMultiplier = 1.0;
+            if (selectedDurationDays === 10) durationMultiplier = 0.8;
+            else if (selectedDurationDays === 15) durationMultiplier = 1.0;
+            else if (selectedDurationDays === 20) durationMultiplier = 1.25;
+            else if (selectedDurationDays === 30) durationMultiplier = 1.6;
+
+            let finalSum = baseVehiclePrice * durationMultiplier;
+
+            if (homePickupServiceNeeded) {
+                // Add ₹1,000 flat transport fee
+                finalSum += 1000;
+            }
+
+            if (rtoAssistanceNeeded) {
+                // Add flat RTO filing charge
+                finalSum += 1500;
+            }
+
+            // Update Estimate Visual Dashboard Left Table
+            let vehicleLabelText = "Car Manual Practical (Hatchback)";
+            if (selectedVehicleId === 'car-auto') vehicleLabelText = "Car Automatic (Sedan SUV)";
+            else if (selectedVehicleId === 'two-wheeler') vehicleLabelText = "Two-Wheeler Motorbike (MCWG)";
+
+            document.getElementById('breakdown-v-val').textContent = vehicleLabelText;
+            document.getElementById('breakdown-days-val').textContent = `${selectedDurationDays} Days (x${durationMultiplier})`;
+            document.getElementById('breakdown-pick-val').textContent = homePickupServiceNeeded ? "Included (+₹1,000)" : "Excluded (Self Arrival)";
+            document.getElementById('breakdown-rto-val').textContent = rtoAssistanceNeeded ? "Included (+₹1,500)" : "Excluded (Self Managed)";
+            
+            // Format number to local INR format
+            document.getElementById('calc-final-price').textContent = `₹${Math.round(finalSum).toLocaleString('en-IN')}`;
+        }
+
+        // Window On-Load Starter Loop
+        window.onload = function() {
+            // Render the RTO Mock Quiz initially
+            renderQuestion();
+            // Initialize calculator price based on baseline config
+            recalculateCustomFees();
+        }
+    </script>
+</body>
+</html>

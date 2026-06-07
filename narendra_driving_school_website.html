@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narendra Motor Driving School - Nashik's Trusted Driving Class</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (Clean Geometric) and Mukta (perfect for Devanagari/Marathi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: 'var(--color-primary-50)',
+                            100: 'var(--color-primary-100)',
+                            200: 'var(--color-primary-200)',
+                            600: 'var(--color-primary-600)',
+                            700: 'var(--color-primary-700)',
+                            800: 'var(--color-primary-800)',
+                            900: 'var(--color-primary-900)',
+                            950: 'var(--color-primary-950)',
+                        },
+                        accent: {
+                            400: 'var(--color-accent-400)',
+                            500: 'var(--color-accent-500)',
+                            600: 'var(--color-accent-600)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Mukta', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define theme variable blocks for smooth swapping */
+        :root, .theme-classic {
+            --color-primary-50: #f0f7ff;
+            --color-primary-100: #e0effe;
+            --color-primary-200: #bae0fd;
+            --color-primary-600: #2563eb;
+            --color-primary-700: #1d4ed8;
+            --color-primary-800: #1e40af;
+            --color-primary-900: #1e3a8a;
+            --color-primary-950: #0f172a;
+            --color-accent-400: #fb923c;
+            --color-accent-500: #f97316;
+            --color-accent-600: #ea580c;
+        }
+
+        .theme-saffron {
+            --color-primary-50: #fffdf5;
+            --color-primary-100: #fef3c7;
+            --color-primary-200: #fde68a;
+            --color-primary-600: #f97316;
+            --color-primary-700: #ea580c;
+            --color-primary-800: #c2410c;
+            --color-primary-900: #7c2d12;
+            --color-primary-950: #3c1305;
+            --color-accent-400: #fbbf24;
+            --color-accent-500: #eab308;
+            --color-accent-600: #ca8a04;
+        }
+
+        .theme-green {
+            --color-primary-50: #f0fdf4;
+            --color-primary-100: #dcfce7;
+            --color-primary-200: #bbf7d0;
+            --color-primary-600: #16a34a;
+            --color-primary-700: #15803d;
+            --color-primary-800: #166534;
+            --color-primary-900: #14532d;
+            --color-primary-950: #022c22;
+            --color-accent-400: #2dd4bf;
+            --color-accent-500: #14b8a6;
+            --color-accent-600: #0d9488;
+        }
+
+        .theme-royal {
+            --color-primary-50: #faf5ff;
+            --color-primary-100: #f3e8ff;
+            --color-primary-200: #e9d5ff;
+            --color-primary-600: #9333ea;
+            --color-primary-700: #7c3aed;
+            --color-primary-800: #6d28d9;
+            --color-primary-900: #4c1d95;
+            --color-primary-950: #1e1b4b;
+            --color-accent-400: #f472b6;
+            --color-accent-500: #ec4899;
+            --color-accent-600: #db2777;
+        }
+
+        .theme-cyber {
+            --color-primary-50: #0f172a;
+            --color-primary-100: #1e293b;
+            --color-primary-200: #334155;
+            --color-primary-600: #06b6d4;
+            --color-primary-700: #0891b2;
+            --color-primary-800: #0369a1;
+            --color-primary-900: #0f172a;
+            --color-primary-950: #020617;
+            --color-accent-400: #f472b6;
+            --color-accent-500: #f43f5e;
+            --color-accent-600: #e11d48;
+        }
+
+        /* Smooth transition for theme color updates */
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        .theme-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glow-button {
+            box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 6px 20px 0 rgba(249, 115, 22, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Style customized scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden theme-classic theme-transition">
+
+    <!-- MULTIPLE THEME CHANGER FLOATING ACTION DRAWER -->
+    <div class="fixed right-4 top-1/4 z-50 flex flex-col items-end">
+        <!-- Floating Toggle Switcher Button -->
+        <button id="theme-panel-btn" onclick="toggleThemePanel()" class="bg-primary-900 text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-white/20 relative group">
+            <i class="fa-solid fa-palette text-lg animate-spin-slow"></i>
+            <span class="absolute right-14 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">थीम बदला (Change Theme)</span>
+        </button>
+
+        <!-- Dynamic Theme Picker Popout Panel -->
+        <div id="theme-panel" class="hidden mt-3 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-slate-200/80 w-64 animate-fadeIn relative text-slate-800">
+            <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
+                <span class="font-extrabold text-xs uppercase tracking-wider text-slate-500"><i class="fa-solid fa-paintbrush mr-1 text-primary-600"></i> Select Theme Style</span>
+                <button onclick="toggleThemePanel()" class="text-slate-400 hover:text-slate-600 text-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="space-y-2">
+                <!-- Theme Row 1: Classic Blue -->
+                <button onclick="applyTheme('classic')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left transition text-xs font-bold">
+                    <span class="flex h-5 w-5 rounded-full bg-gradient-to-tr from-blue-700 to-orange-500 border border-slate-300"></span>
+                    <span class="flex-1">Confidence Blue (मुख्य)</span>
+                    <i class="fa-solid fa-circle-check text-green-500 hidden check-icon" id="check-classic"></i>
+                </button>
+
+                <!-- Theme Row 2: Shivaji Saffron -->
+                <button onclick="applyTheme('saffron')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left transition text-xs font-bold">
+                    <span class="flex h-5 w-5 rounded-full bg-gradient-to-tr from-orange-600 to-yellow-500 border border-slate-300"></span>
+                    <span class="flex-1">Saffron Pride (भगवा)</span>
+                    <i class="fa-solid fa-circle-check text-green-500 hidden check-icon" id="check-saffron"></i>
+                </button>
+
+                <!-- Theme Row 3: Eco Green -->
+                <button onclick="applyTheme('green')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left transition text-xs font-bold">
+                    <span class="flex h-5 w-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 border border-slate-300"></span>
+                    <span class="flex-1">Eco Green (शाश्वत)</span>
+                    <i class="fa-solid fa-circle-check text-green-500 hidden check-icon" id="check-green"></i>
+                </button>
+
+                <!-- Theme Row 4: Royal Velvet -->
+                <button onclick="applyTheme('royal')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left transition text-xs font-bold">
+                    <span class="flex h-5 w-5 rounded-full bg-gradient-to-tr from-purple-700 to-pink-500 border border-slate-300"></span>
+                    <span class="flex-1">Premium Royal (रॉयल)</span>
+                    <i class="fa-solid fa-circle-check text-green-500 hidden check-icon" id="check-royal"></i>
+                </button>
+
+                <!-- Theme Row 5: Cyberpunk Dark -->
+                <button onclick="applyTheme('cyber')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left transition text-xs font-bold">
+                    <span class="flex h-5 w-5 rounded-full bg-gradient-to-tr from-cyan-500 to-rose-500 border border-slate-300"></span>
+                    <span class="flex-1">Midnight Neon (सायबर)</span>
+                    <i class="fa-solid fa-circle-check text-green-500 hidden check-icon" id="check-cyber"></i>
+                </button>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] text-slate-400 text-center">
+                नाशिक ड्रायव्हिंग स्कूल: तुमची पसंती, तुमची थीम!
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-primary-900 text-slate-100 text-sm py-2 px-4 theme-transition">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span><i class="fa-solid fa-phone text-accent-400 mr-1.5"></i> <a href="tel:09850488139" class="hover:text-accent-400 transition">098504 88139</a> / <a href="tel:09422288139" class="hover:text-accent-400 transition">094222 88139</a></span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-envelope text-accent-400 mr-1.5"></i> narendra5539@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs md:text-sm">
+                <span class="bg-accent-500 text-white font-semibold px-2.5 py-0.5 rounded-full animate-pulse">⏰ 7 AM - 9 PM</span>
+                <span class="text-slate-300">सोम - शनि (रविवार सुट्टी)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 theme-transition" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="bg-gradient-to-tr from-primary-700 to-primary-900 text-white p-2.5 rounded-xl shadow-md group-hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-car-side text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl md:text-2xl font-black text-primary-900 tracking-tight leading-none theme-transition">NARENDRA</span>
+                        <span class="block text-xs font-bold text-accent-500 tracking-widest uppercase mt-1">Driving School (नाशिक)</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu Options -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-primary-700 font-semibold transition py-2 border-b-2 border-transparent hover:border-primary-600">Home <span class="text-xs text-slate-400 font-normal">(मुख्य)</span></a>
+                    <a href="#about" class="text-slate-600 hover:text-primary-700 font-semibold transition py-2 border-b-2 border-transparent hover:border-primary-600">About Us <span class="text-xs text-slate-400 font-normal">(आमच्याबद्दल)</span></a>
+                    <a href="#courses" class="text-slate-600 hover:text-primary-700 font-semibold transition py-2 border-b-2 border-transparent hover:border-primary-600">Courses & Fees <span class="text-xs text-slate-400 font-normal">(कोर्सेस)</span></a>
+                    <a href="#calculator" class="text-slate-600 hover:text-primary-700 font-semibold transition py-2 border-b-2 border-transparent hover:border-primary-600">Fee Calc <span class="text-xs text-slate-400 font-normal">(कॅल्क्युलेटर)</span></a>
+                    <a href="#branches" class="text-slate-600 hover:text-primary-700 font-semibold transition py-2 border-b-2 border-transparent hover:border-primary-600">Branches <span class="text-xs text-slate-400 font-normal">(शाखा)</span></a>
+                </nav>
+
+                <!-- Desktop CTA Call -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="tel:09850488139" class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-4 py-2.5 rounded-lg font-bold transition flex items-center border border-primary-200">
+                        <i class="fa-solid fa-phone mr-2"></i> 098504 88139
+                    </a>
+                    <a href="#inquiry-form-section" class="glow-button bg-accent-500 hover:bg-accent-600 text-white font-extrabold px-5 py-2.5 rounded-lg transition text-center text-sm">
+                        Book Your Slot <span class="block text-[10px] font-normal">जागा बुक करा</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-primary-700 hover:bg-slate-100 transition focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll progress bar -->
+        <div class="h-1 bg-gradient-to-r from-primary-600 via-accent-500 to-primary-900 w-0 transition-all duration-300" id="scroll-progress"></div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white shadow-xl absolute top-full left-0 w-full z-50 animate-fadeIn transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition">Home (मुख्य पान)</a>
+                <a href="#about" class="block px-3 py-3 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition">About Us (आमच्याबद्दल)</a>
+                <a href="#courses" class="block px-3 py-3 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition">Courses & Fees (कोर्सेस)</a>
+                <a href="#calculator" class="block px-3 py-3 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition">Fee Calculator (फी कॅल्क्युलेटर)</a>
+                <a href="#branches" class="block px-3 py-3 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-primary-600 transition">Our Branches (आमच्या शाखा)</a>
+                <div class="pt-4 flex flex-col gap-3 px-3">
+                    <a href="tel:09850488139" class="w-full bg-slate-100 text-slate-800 text-center py-3 rounded-xl font-bold flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-phone text-primary-600 mr-2"></i> 098504 88139
+                    </a>
+                    <a href="#inquiry-form-section" class="w-full bg-accent-500 text-white text-center py-3 rounded-xl font-bold text-sm block">
+                        तुमची सीट बुक करा (Book Slot)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative bg-gradient-to-b from-primary-900 via-primary-950 to-slate-900 text-white py-16 lg:py-28 overflow-hidden theme-transition">
+        <!-- Background accents -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-96 h-96 bg-primary-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-accent-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Text Area -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm text-accent-400 font-bold tracking-wide">
+                        <span>🌟 नाशिककरांचा १५+ वर्षांचा अतुट विश्वास!</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-tight">
+                        Nashikkarano, आता ड्रायव्हिंग शिकणं झालंय एकदम सोपं! 🚗🏍️
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Join <strong class="text-white">Narendra Motor Driving School</strong>. १५ वर्षांहून अधिकचा विश्वास, अनुभवी आणि शांत ट्रेनर्स आणि १००% RTO लायसन्स असिस्टन्स. पंचवटी आणि आडगाव शिवारात तुमचे हक्काचे ड्रायव्हिंग स्कूल!
+                    </p>
+
+                    <!-- Trust indicators inside Hero -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 py-2">
+                        <div class="bg-white/5 border border-white/10 p-3 rounded-xl text-center">
+                            <span class="block text-xl sm:text-2xl font-black text-accent-400">15+</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300">वर्षांचा अनुभव</span>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3 rounded-xl text-center">
+                            <span class="block text-xl sm:text-2xl font-black text-accent-400">10,000+</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300">यशस्वी ड्रायव्हर्स</span>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3 rounded-xl text-center">
+                            <span class="block text-xl sm:text-2xl font-black text-accent-400">100%</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300">नो-टेन्शन लायसन्स</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#inquiry-form-section" class="glow-button bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-base px-8 py-4 rounded-xl transition text-center shadow-lg">
+                            Book Your Slot Today! <span class="block text-xs font-normal opacity-90">(तुमची सीट आजच बुक करा)</span>
+                        </a>
+                        <a href="#courses" class="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-extrabold text-base px-8 py-4 rounded-xl transition border border-slate-700 text-center">
+                            View Courses <span class="block text-xs font-normal opacity-90 text-slate-400">(कोर्सेस आणि फी पहा)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Graphic Showcase Block -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative bg-gradient-to-tr from-primary-800 to-primary-700 p-6 sm:p-8 rounded-3xl shadow-2xl border border-primary-600/50 theme-transition">
+                        <div class="absolute -top-4 -left-4 bg-accent-500 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm shadow-md uppercase rotate-[-3deg] z-10">
+                            🔥 Batch Starting Monday!
+                        </div>
+
+                        <div class="space-y-5 text-slate-100">
+                            <h3 class="text-xl font-bold flex items-center gap-2 border-b border-primary-600/60 pb-3 text-white">
+                                <i class="fa-solid fa-clipboard-check text-accent-400"></i> आमचे क्विक पॅकेज हायलाइट्स:
+                            </h3>
+                            <ul class="space-y-4 text-sm sm:text-base">
+                                <li class="flex items-start gap-3">
+                                    <div class="bg-accent-500/20 text-accent-400 p-1 rounded-lg mt-0.5"><i class="fa-solid fa-check text-xs"></i></div>
+                                    <div><strong>फ्लॅक्सिबल वेळा:</strong> सकाळी ७ ते रात्री ९ पैकी कोणतीही वेळ निवडा.</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="bg-accent-500/20 text-accent-400 p-1 rounded-lg mt-0.5"><i class="fa-solid fa-check text-xs"></i></div>
+                                    <div><strong>सुरक्षितता १००%:</strong> ड्युअल-कंट्रोल ड्रायव्हिंग गाड्या!</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="bg-accent-500/20 text-accent-400 p-1 rounded-lg mt-0.5"><i class="fa-solid fa-check text-xs"></i></div>
+                                    <div><strong>Ladies Special Batch:</strong> विजया मॅडम कडून स्टेप-बाय-स्टेप गायडन्स!</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="bg-accent-500/20 text-accent-400 p-1 rounded-lg mt-0.5"><i class="fa-solid fa-check text-xs"></i></div>
+                                    <div><strong>No RTO Agent Tension:</strong> सर्व फॉर्म आम्ही स्वतः भरतो!</div>
+                                </li>
+                            </ul>
+
+                            <!-- Quick Branch Connect Pill -->
+                            <div class="bg-primary-950/50 p-3.5 rounded-xl border border-primary-900 text-xs sm:text-sm text-center theme-transition">
+                                📍 <strong>२ सोयीस्कर नाशिक शाखा:</strong> पंचवटी & आडगाव शिवार (जत्रा हॉटेलजवळ)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY HIGHLIGHTS -->
+    <section class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-accent-500 font-bold uppercase tracking-wider text-sm">आमची वैशिष्ट्ये (Our Core Benefits)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-primary-900 mt-2 theme-transition">
+                    सुरक्षित आणि टेन्शन-फ्री ड्रायव्हिंग प्रवासाची सुरुवात!
+                </h2>
+                <div class="w-16 h-1 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Highlight 1 -->
+                <div class="bg-slate-50 hover:bg-primary-50 p-6 rounded-2xl border border-slate-100 hover:border-primary-100 transition-all duration-300 group">
+                    <div class="bg-primary-100 text-primary-700 w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform theme-transition">
+                        <i class="fa-solid fa-medal text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">15+ Years of Trust</h3>
+                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                        नाशिककरांचा अनेक वर्षांचा विश्वासू सोबती. आम्ही हजारो सुजाण ड्रायव्हर्स बनवले आहेत.
+                    </p>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="bg-slate-50 hover:bg-primary-50 p-6 rounded-2xl border border-slate-100 hover:border-primary-100 transition-all duration-300 group">
+                    <div class="bg-primary-100 text-primary-700 w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform theme-transition">
+                        <i class="fa-solid fa-clock text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Flexible Timings</h3>
+                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                        सकाळी ७:०० ते रात्री ९:०० तुमच्या सोयीनुसार वेळ! तुमचे कॉलेज किंवा ऑफिस सांभाळून ड्रायव्हिंग शिका.
+                    </p>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="bg-slate-50 hover:bg-primary-50 p-6 rounded-2xl border border-slate-100 hover:border-primary-100 transition-all duration-300 group">
+                    <div class="bg-primary-100 text-primary-700 w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform theme-transition">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Dual-Control Vehicles</h3>
+                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                        सुरक्षिततेची १००% खात्री. नियंत्रण आमच्या हातात असते, त्यामुळे न घाबरता आत्मविश्वास वाढतो.
+                    </p>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="bg-slate-50 hover:bg-primary-50 p-6 rounded-2xl border border-slate-100 hover:border-primary-100 transition-all duration-300 group">
+                    <div class="bg-primary-100 text-primary-700 w-12 h-12 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform theme-transition">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Two Nashik Locations</h3>
+                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                        पंचवटी (Ganesh Wadi Road) आणि आडगाव शिवार (Jatra Hotel जवळ). तुम्हाला जी जवळ वाटेल तिथे या!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LADIES SPECIAL BATCHES CALLOUT -->
+    <section class="py-12 bg-accent-500/10 border-y border-accent-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="flex items-center gap-5">
+                    <div class="hidden sm:flex bg-accent-500 text-white w-16 h-16 rounded-2xl items-center justify-center text-3xl shrink-0 shadow-lg shadow-accent-500/35">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span class="bg-accent-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">👩‍🎓 Ladies Special Batches</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">महिलांसाठी आणि मुलींसाठी अत्यंत सुरक्षित आणि कम्फर्टेबल वातावरण!</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">
+                            विजया मॅडम आणि आमची लेडीज फ्रेंडली टीम तुम्हाला एकदम शांतपणे, न ओरडता स्टेप-बाय-स्टेप गाईड करेल.
+                        </p>
+                    </div>
+                </div>
+                <div class="shrink-0">
+                    <a href="#inquiry-form-section" onclick="selectLadiesSpecial()" class="inline-block bg-slate-900 text-white hover:bg-slate-800 font-extrabold text-sm px-6 py-3.5 rounded-xl transition shadow-lg text-center">
+                        Inquire for Ladies Batch <i class="fa-solid fa-arrow-right ml-1 text-accent-400"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Graphic narrative side -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="space-y-6">
+                        <!-- Message Box -->
+                        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 relative">
+                            <div class="absolute -top-5 right-8 bg-primary-600 text-white w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-md theme-transition">
+                                <i class="fa-solid fa-quote-right"></i>
+                            </div>
+                            
+                            <h4 class="text-xs font-bold text-accent-500 uppercase tracking-widest">नरेन्द्र आणि विजया माळी यांचा संदेश</h4>
+                            <p class="text-slate-600 text-sm sm:text-base italic leading-relaxed mt-4">
+                                "नमस्कार नाशिककर! ड्रायव्हिंग ही आजच्या काळात फक्त गरज नाही, तर एक महत्त्वाचं स्किल आहे. जेव्हा तुम्ही आमच्या गाडीच्या स्टिअरिंगवर हात ठेवता, तेव्हा तुमची सुरक्षितता ही आमची जबाबदारी असते. खूप सोप्या भाषेत, न घाबरता आणि आत्मविश्वासाने गाडी चालवायला शिकण्यासाठी आमच्या दोन्हीपैकी कोणत्याही शाखेला नक्की भेट द्या!"
+                            </p>
+                            <div class="mt-6 border-t border-slate-100 pt-4 flex items-center justify-between">
+                                <div>
+                                    <span class="block font-black text-slate-900 text-sm sm:text-base">— नरेन्द्र माळी & विजया माळी</span>
+                                    <span class="block text-xs text-slate-500 font-semibold">Founders & Head Trainers</span>
+                                </div>
+                                <div class="bg-primary-50 text-primary-700 px-3 py-1.5 rounded-lg text-xs font-bold border border-primary-100 theme-transition">
+                                    १५+ वर्ष अनुभव
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini badge of trust -->
+                        <div class="bg-gradient-to-r from-primary-900 to-primary-800 text-white p-6 rounded-2xl shadow-lg flex items-center gap-4 theme-transition">
+                            <div class="text-3xl text-accent-400"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base">"फक्त गाडी शिकवणं नाही, तर ड्रायव्हर बनवणं!"</h4>
+                                <p class="text-xs text-slate-300">आम्ही ट्रॅफिक रुल्स, parking सिस्टीम आणि कारची देखभाल देखील शिकवतो.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text side -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-accent-500 font-bold uppercase tracking-wider text-sm">आमच्याबद्दल (Who We Are)</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-900 theme-transition">
+                        ओळख नाशिकच्या सर्वात आवडत्या आणि विश्वसनीय ड्रायव्हिंग स्कूलची!
+                    </h2>
+                    <div class="w-16 h-1 bg-accent-500 rounded-full"></div>
+                    
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        Narendra Motor Driving School ची सुरुवात नाशिककरांना दर्जेदार आणि सुरक्षित ड्रायव्हिंग ट्रेनिंग देण्याच्या उद्देशाने झाली. आज <strong>१५ पेक्षा जास्त वर्षांच्या अनुभवासह</strong>, आम्ही हजारो लोकांना यशस्वी आणि जबाबदार ड्रायव्हर बनवले आहे.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        आम्हाला अभिमान वाटतो की पंचवटी आणि आडगाव शिवारातील घराघरांमध्ये आमचे नाव विश्वासाने घेतले जाते. आमचे फाउंडर्स, <strong>नरेन्द्र माळी आणि विजया माळी</strong>, यांच्या वैयक्तिक मार्गदर्शनाखाली प्रत्येक विद्यार्थ्याला वैयक्तिक लक्ष देऊन शिकवले जाते.
+                    </p>
+
+                    <div class="grid sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-road text-accent-500 text-xl mb-2"></i>
+                            <h4 class="font-extrabold text-slate-900 text-sm">प्रॅक्टिकल ट्रेनिंग</h4>
+                            <p class="text-xs text-slate-500 mt-1">पहिल्या दिवशी गर्दीत नाही, तर मोकळ्या मैदानावर प्रॅक्टिस!</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-traffic-light text-accent-500 text-xl mb-2"></i>
+                            <h4 class="font-extrabold text-slate-900 text-sm">रहदारीचे नियम</h4>
+                            <p class="text-xs text-slate-500 mt-1">ट्रॅफिक सिग्नल्स, पार्किंग आणि इमर्जन्सी सेफ्टी टिप्सचे ज्ञान.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-face-smile text-accent-500 text-xl mb-2"></i>
+                            <h4 class="font-extrabold text-slate-900 text-sm">स्ट्रेस-फ्री</h4>
+                            <p class="text-xs text-slate-500 mt-1">"गाडी बंद पडली तरी ओरडणार नाही" हा आमचा शब्द आहे!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section id="courses" class="py-16 sm:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-accent-500 font-bold uppercase tracking-wider text-sm">आमचे ड्रायव्हिंग कोर्सेस (Our Driving Courses)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-primary-900 mt-2 theme-transition">
+                    आपला आवडता कोर्स निवडा!
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2">
+                    सर्व कोर्सेसमध्ये लायसन्स असिस्टन्स (RTO Paperwork) समाविष्ट आहे. आमच्या दरांमध्ये कोणतीही लपलेली फी नाही!
+                </p>
+                <div class="w-16 h-1 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Course Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Course 1 -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-100 hover:border-primary-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-primary-900 text-white p-5 flex justify-between items-center theme-transition">
+                            <div>
+                                <span class="bg-accent-500 text-[10px] text-white font-extrabold px-2 py-0.5 rounded-full uppercase">Most Popular</span>
+                                <h3 class="text-lg font-bold leading-tight mt-1.5">LMV Car Training 🚗</h3>
+                            </div>
+                            <div class="text-3xl text-accent-400"><i class="fa-solid fa-car"></i></div>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-600 text-xs sm:text-sm">
+                                कार चालवण्याचा शून्य अनुभव असलेल्या नवशिक्यांसाठी एकदम परफेक्ट आणि सोपी ट्रेनिंग.
+                            </p>
+                            <div class="border-y border-slate-200/60 py-2">
+                                <span class="block text-xs text-slate-500">Duration (कालावधी):</span>
+                                <span class="text-sm font-bold text-slate-800"><i class="fa-regular fa-calendar-days text-primary-600 mr-1 theme-transition"></i> २१ दिवस / ३० दिवस ऑप्शन्स</span>
+                            </div>
+                            <ul class="text-xs sm:text-sm space-y-2 text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> मॅन्युअल किंवा ऑटोमॅटिक कार पर्याय</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> रोज १५ ते २० मिनिटे प्रत्यक्ष प्रॅक्टिस</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> पार्किंग आणि हायवे स्पेशल ट्रेनिंग</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> महिलांसाठी विजया मॅडम कडून टिप्स</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-slate-100 bg-slate-100/50 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-500">अंदाजे फी:</span>
+                            <span class="text-lg font-black text-primary-900 theme-transition">₹4,000 <span class="text-xs font-normal text-slate-500">पासुन सुरू</span></span>
+                        </div>
+                        <a href="#inquiry-form-section" onclick="selectCourseAndHighlight('LMV Car Training 🚗')" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-bold text-xs sm:text-sm py-2.5 rounded-lg text-center transition theme-transition">
+                            Book This Course
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-100 hover:border-primary-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-primary-800 text-white p-5 flex justify-between items-center theme-transition">
+                            <div>
+                                <span class="bg-slate-750 text-[10px] text-white font-extrabold px-2 py-0.5 rounded-full uppercase">Two-Wheeler</span>
+                                <h3 class="text-lg font-bold leading-tight mt-1.5">Bike & Scooty 🏍️🛵</h3>
+                            </div>
+                            <div class="text-3xl text-accent-400"><i class="fa-solid fa-motorcycle"></i></div>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-600 text-xs sm:text-sm">
+                                गिअरची बाईक किंवा विना-गिअरची स्कूटी शिकणारे विद्यार्थी, महिला व नोकरदारांसाठी सोयीस्कर.
+                            </p>
+                            <div class="border-y border-slate-200/60 py-2">
+                                <span class="block text-xs text-slate-500">Duration (कालावधी):</span>
+                                <span class="text-sm font-bold text-slate-800"><i class="fa-regular fa-calendar-days text-primary-600 mr-1 theme-transition"></i> १५ दिवस</span>
+                            </div>
+                            <ul class="text-xs sm:text-sm space-y-2 text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> सेल्फ बॅलन्सिंग आणि टर्निंग ट्रिक्स</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> स्वतःच्या किंवा आमच्या गाडीवर प्रॅक्टिस</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> RTO ट्रॅक टेस्टची संपूर्ण तयारी</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> ट्राफिकमध्ये वळवण्याचे योग्य ज्ञान</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-slate-100 bg-slate-100/50 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-500">अंदाजे फी:</span>
+                            <span class="text-lg font-black text-primary-900 theme-transition">₹2,000 <span class="text-xs font-normal text-slate-500">पासुन सुरू</span></span>
+                        </div>
+                        <a href="#inquiry-form-section" onclick="selectCourseAndHighlight('Two-Wheeler (Bike & Scooty)')" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-bold text-xs sm:text-sm py-2.5 rounded-lg text-center transition theme-transition">
+                            Book This Course
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-100 hover:border-primary-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-accent-600 text-white p-5 flex justify-between items-center theme-transition">
+                            <div>
+                                <span class="bg-white text-accent-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">Best Deal</span>
+                                <h3 class="text-lg font-bold leading-tight mt-1.5">Combo (Car + Bike) 🚗+🏍️</h3>
+                            </div>
+                            <div class="text-3xl text-white"><i class="fa-solid fa-shapes"></i></div>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-600 text-xs sm:text-sm">
+                                टू-व्हीलर आणि फोर-व्हीलर दोन्ही एकत्र शिकून परिपूर्ण ड्रायव्हर बनू इच्छिणाऱ्यांसाठी सुवर्णसंधी.
+                            </p>
+                            <div class="border-y border-slate-200/60 py-2">
+                                <span class="block text-xs text-slate-500">Duration (कालावधी):</span>
+                                <span class="text-sm font-bold text-slate-800"><i class="fa-regular fa-calendar-days text-primary-600 mr-1 theme-transition"></i> ३० दिवस</span>
+                            </div>
+                            <ul class="text-xs sm:text-sm space-y-2 text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> दोन्ही लायसन्स एकाच वेळी काढण्याची सोय</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> कॉम्बो पॅकेजवर विशेष डिस्काउंट!</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> संपूर्ण RTO पेपर्सची हमी आमची</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> रोज कार आणि बाईकचे स्वतंत्र सेशन्स</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-slate-100 bg-slate-100/50 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-500">अंदाजे फी:</span>
+                            <span class="text-lg font-black text-accent-600 theme-transition">₹6,000 <span class="text-xs font-normal text-slate-500">पासुन सुरू</span></span>
+                        </div>
+                        <a href="#inquiry-form-section" onclick="selectCourseAndHighlight('Combo (Car + Bike/Scooty)')" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold text-xs sm:text-sm py-2.5 rounded-lg text-center transition theme-transition">
+                            Book This Course
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-100 hover:border-primary-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-primary-900 text-white p-5 flex justify-between items-center theme-transition">
+                            <div>
+                                <span class="bg-slate-750 text-[10px] text-white font-extrabold px-2 py-0.5 rounded-full uppercase">Commercial</span>
+                                <h3 class="text-lg font-bold leading-tight mt-1.5">Heavy Vehicle 🚛</h3>
+                            </div>
+                            <div class="text-3xl text-accent-400"><i class="fa-solid fa-truck"></i></div>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-600 text-xs sm:text-sm">
+                                ट्रान्सपोर्ट क्षेत्रात करिअर करू इच्छिणाऱ्यांसाठी व्यावसायिक हेवी व्हेईकल ट्रेनिंग कोर्स.
+                            </p>
+                            <div class="border-y border-slate-200/60 py-2">
+                                <span class="block text-xs text-slate-500">Duration (कालावधी):</span>
+                                <span class="text-sm font-bold text-slate-800"><i class="fa-regular fa-calendar-days text-primary-600 mr-1 theme-transition"></i> गरजेनुसार लवचिक</span>
+                            </div>
+                            <ul class="text-xs sm:text-sm space-y-2 text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> व्यावसायिक ड्रायव्हिंग कौशल्ये</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> कमर्शियल हेवी लायसन्स मिळवून देणे</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> मोठे ट्रक व बसेस चालवण्याचे प्रॅक्टिकल</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-accent-500"></i> वाहतूक नियम व कायदे याबद्दल मार्गदर्शन</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-slate-100 bg-slate-100/50 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-500">अंदाजे फी:</span>
+                            <span class="text-lg font-black text-primary-900 theme-transition">₹8,000 <span class="text-xs font-normal text-slate-500">पासुन सुरू</span></span>
+                        </div>
+                        <a href="#inquiry-form-section" onclick="selectCourseAndHighlight('Heavy Vehicle Commercial')" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-bold text-xs sm:text-sm py-2.5 rounded-lg text-center transition theme-transition">
+                            Book This Course
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEE CALCULATOR WIDGET SECTION -->
+    <section id="calculator" class="py-16 bg-slate-900 text-white relative overflow-hidden theme-transition">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-accent-400 font-bold uppercase tracking-wider text-sm">💰 फी कॅल्क्युलेटर (Fee Calculator)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">तुमच्या सोयीनुसार फी अंदाज काढा!</h2>
+                <p class="text-slate-300 text-sm mt-2">
+                    कोणतेही छुपे चार्ज नाहीत (No Hidden Charges). लायसन्स पेपरवर्कसकट योग्य किंमत मिळवा.
+                </p>
+                <div class="w-16 h-1 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-700 shadow-xl">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Configurator options -->
+                    <div class="space-y-5">
+                        <!-- Option 1: Course Selection -->
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-300 mb-2">१. कोर्स निवडा (Select Course):</label>
+                            <select id="calc-course" onchange="calculateQuote()" class="w-full bg-slate-700 border border-slate-600 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                <option value="4000" data-name="LMV Car Training 🚗">LMV Car Training (₹4,000 से सुरू)</option>
+                                <option value="2000" data-name="Two-Wheeler Bike & Scooty 🏍️">Two-Wheeler Bike & Scooty (₹2,000 से सुरू)</option>
+                                <option value="6000" data-name="Combo Car + Bike 🚗+🏍️" selected>Combo Course - Car & Bike (₹6,000 से सुरू)</option>
+                                <option value="8000" data-name="Heavy Vehicle Commercial 🚛">Heavy Vehicle Commercial (₹8,000 से सुरू)</option>
+                            </select>
+                        </div>
+
+                        <!-- Option 2: RTO License inclusion -->
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-300 mb-2">२. लायसन्स हवंय का? (RTO License Assistance?):</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="bg-slate-700 border border-slate-600 rounded-xl p-3 flex items-center gap-2 cursor-pointer text-xs sm:text-sm">
+                                    <input type="radio" name="calc-license" value="1500" checked onchange="calculateQuote()" class="accent-accent-500">
+                                    <span>होय, हवे आहे (+₹1,500)</span>
+                                </label>
+                                <label class="bg-slate-700 border border-slate-600 rounded-xl p-3 flex items-center gap-2 cursor-pointer text-xs sm:text-sm">
+                                    <input type="radio" name="calc-license" value="0" onchange="calculateQuote()" class="accent-accent-500">
+                                    <span>फक्त ट्रेनिंग (No License)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Option 3: Batch Type -->
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-300 mb-2">३. बॅचचा प्रकार (Batch Preference):</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="bg-slate-700 border border-slate-600 rounded-xl p-3 flex items-center gap-2 cursor-pointer text-xs sm:text-sm">
+                                    <input type="radio" name="calc-batch" value="0" checked onchange="calculateQuote()" class="accent-accent-500">
+                                    <span>जनरल बॅच (+₹0)</span>
+                                </label>
+                                <label class="bg-slate-700 border border-slate-600 rounded-xl p-3 flex items-center gap-2 cursor-pointer text-xs sm:text-sm">
+                                    <input type="radio" name="calc-batch" value="500" onchange="calculateQuote()" class="accent-accent-500">
+                                    <span>Ladies Special (+₹500)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instant Quote Display -->
+                    <div class="bg-gradient-to-tr from-primary-950 to-primary-900 border border-primary-700/60 p-6 sm:p-8 rounded-2xl text-center space-y-4 theme-transition">
+                        <span class="text-xs font-bold text-accent-400 uppercase tracking-widest block">Estimated Cost</span>
+                        <div class="text-4xl sm:text-5xl font-black text-white" id="calc-total">₹8,000</div>
+                        <p class="text-slate-300 text-xs sm:text-sm">
+                            यामध्ये RTO परीक्षा मार्गदर्शन, ड्रायव्हिंग टेस्ट पेपर्स आणि सर्व सरकारी फी समाविष्ट आहे!
+                        </p>
+                        <div class="border-t border-slate-700/60 pt-4">
+                            <button onclick="applyCalculatedPackage()" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-black text-sm py-3 px-4 rounded-xl transition shadow-lg glow-button">
+                                Book Package Now!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANCH SELECTOR SECTION -->
+    <section id="branches" class="py-16 sm:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-accent-500 font-bold uppercase tracking-wider text-sm">आमच्या शाखा (Our Branches)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-primary-900 mt-2 theme-transition">
+                    तुमच्या जवळच्या शाखेला भेट द्या!
+                </h2>
+                <div class="w-16 h-1 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Toggle Buttons -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200 shadow-inner">
+                    <button onclick="switchBranch('panchvati')" id="btn-branch-panchvati" class="px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 bg-primary-700 text-white shadow-md theme-transition">
+                        📍 Panchvati (पंचवटी शाखा)
+                    </button>
+                    <button onclick="switchBranch('adgaon')" id="btn-branch-adgaon" class="px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 text-slate-600 hover:text-primary-700">
+                        📍 Adgaon Shivar (जत्रा हॉटेल शाखा)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Branch Details Container -->
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Info block -->
+                <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
+                    <div id="branch-info-content" class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-100 space-y-6">
+                        <!-- Content dynamic from JS -->
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-primary-50 border border-primary-100 p-4 rounded-2xl flex items-center gap-3 theme-transition">
+                            <div class="bg-primary-100 text-primary-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg theme-transition"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <span class="block text-xs text-slate-500">कामाची वेळ:</span>
+                                <span class="text-xs sm:text-sm font-bold text-primary-900 theme-transition">सकाळी ७:०० - रात्री ९:००</span>
+                            </div>
+                        </div>
+                        <div class="bg-accent-50 border border-accent-100 p-4 rounded-2xl flex items-center gap-3">
+                            <div class="bg-accent-100 text-accent-700 w-10 h-10 rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-calendar-xmark"></i></div>
+                            <div>
+                                <span class="block text-xs text-slate-500">साप्ताहिक सुट्टी:</span>
+                                <span class="text-xs sm:text-sm font-bold text-accent-700">रविवार (Sunday Off)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Visual Map Area with Landmarking guidelines -->
+                <div class="lg:col-span-6 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200 flex flex-col justify-between min-h-[350px]">
+                    <div class="flex-grow p-4 relative" id="map-container">
+                        <!-- Custom styled interactive map placeholder card -->
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/1e3a8a/ffffff?text=Narendra+Driving+School+Nashik+Branch+Map'); filter: brightness(0.9);"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20 flex flex-col justify-end p-6">
+                            <h4 class="text-white text-lg font-black flex items-center gap-2"><i class="fa-solid fa-location-crosshairs text-accent-500"></i> मार्गदर्शिका / Landmark Guide</h4>
+                            <p class="text-slate-200 text-xs sm:text-sm mt-1.5 leading-relaxed" id="map-landmark-text">
+                                पंचवटी पोस्ट ऑफिसच्या अगदी समोर, गणेश वाडी रस्त्यावर. मुख्य ऑफिसवर पोहोचण्यासाठी गुगल मॅप्स वापरा किंवा थेट आम्हाला संपर्क करा!
+                            </p>
+                            <div class="flex gap-3 mt-4">
+                                <a id="map-directions-btn" href="https://maps.google.com/?q=Panchvati+Post+Office+Ganesh+Wadi+Nashik" target="_blank" class="bg-accent-500 hover:bg-accent-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg flex items-center transition shadow-md">
+                                    <i class="fa-solid fa-diamond-turn-right mr-1.5"></i> Get Directions (नकाशा पहा)
+                                </a>
+                                <a href="tel:09850488139" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-lg border border-white/20 flex items-center transition">
+                                    <i class="fa-solid fa-phone mr-1.5"></i> Call For Location
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY & CONTACT SECTION -->
+    <section id="inquiry-form-section" class="py-16 sm:py-24 bg-slate-900 text-white relative theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Content text area -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-accent-400 font-bold uppercase tracking-wider text-sm">📞 संपर्क आणि चौकशी (Contact Us)</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">चला, आजच तुमची ड्रायव्हिंग सीट बुक करा!</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        तुम्हाला ड्रायव्हिंग क्लास जॉईन करायचा असेल, लायसन्स काढायचे असेल किंवा काही शंका असतील, तर थेट फॉर्म भरा किंवा आमच्याशी त्वरित संपर्क साधा.
+                    </p>
+
+                    <div class="space-y-4 border-t border-slate-800 pt-6">
+                        <div class="flex items-start gap-3.5">
+                            <div class="bg-slate-800 text-accent-400 p-3 rounded-xl border border-slate-700"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <span class="block text-xs text-slate-400">फोन नंबर (संपर्क):</span>
+                                <a href="tel:09850488139" class="block text-base sm:text-lg font-bold text-white hover:text-accent-400 transition">098504 88139</a>
+                                <a href="tel:09422288139" class="block text-base sm:text-lg font-bold text-white hover:text-accent-400 transition">094222 88139</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="bg-slate-800 text-accent-400 p-3 rounded-xl border border-slate-700"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <span class="block text-xs text-slate-400">इमेल आयडी (Email):</span>
+                                <a href="mailto:narendra5539@gmail.com" class="text-base font-bold text-white hover:text-accent-400 transition">narendra5539@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form area card -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-700/60 shadow-2xl relative">
+                        <h3 class="text-lg sm:text-xl font-black text-white mb-6 border-b border-slate-700/60 pb-3 flex items-center justify-between">
+                            <span>📩 Quick Inquiry Form</span>
+                            <span class="text-xs font-normal text-slate-400">आम्ही २ तासांत कॉल करू!</span>
+                        </h3>
+
+                        <form id="driving-school-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                            <!-- Name input -->
+                            <div>
+                                <label for="form-name" class="block text-xs font-bold text-slate-300 mb-1.5">तुमचे पूर्ण नाव (Full Name): *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-slate-500"><i class="fa-solid fa-user"></i></span>
+                                    <input type="text" id="form-name" required placeholder="उदा. राहुल माळी" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                </div>
+                            </div>
+
+                            <!-- Phone input -->
+                            <div>
+                                <label for="form-phone" class="block text-xs font-bold text-slate-300 mb-1.5">मोबाईल नंबर (Phone Number): *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-slate-500"><i class="fa-solid fa-phone"></i></span>
+                                    <input type="tel" id="form-phone" required pattern="[0-9]{10}" placeholder="उदा. 98504XXXXX" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <!-- Preferred Branch -->
+                                <div>
+                                    <label for="form-branch" class="block text-xs font-bold text-slate-300 mb-1.5">कोणती शाखा जवळ पडेल? (Branch):</label>
+                                    <select id="form-branch" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                        <option value="Panchvati (पंचवटी)">Panchvati (पंचवटी)</option>
+                                        <option value="Adgaon Shivar (आडगाव शिवार)">Adgaon Shivar / Jatra Hotel</option>
+                                    </select>
+                                </div>
+
+                                <!-- Course type select -->
+                                <div>
+                                    <label for="form-course" class="block text-xs font-bold text-slate-300 mb-1.5">कोणता कोर्स करायचा आहे? (Course):</label>
+                                    <select id="form-course" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                        <option value="LMV Car Training 🚗">LMV Car Training</option>
+                                        <option value="Two-Wheeler (Bike & Scooty)">Bike/Scooty Only</option>
+                                        <option value="Combo (Car + Bike/Scooty)" selected>Car & Bike (Combo Course)</option>
+                                        <option value="Heavy Vehicle Commercial">Heavy Vehicle Training</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <!-- Time slot -->
+                                <div>
+                                    <label for="form-time" class="block text-xs font-bold text-slate-300 mb-1.5">पसंतीची वेळ (Preferred Time Slot):</label>
+                                    <select id="form-time" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                                        <option value="Morning (सकाळची वेळ)">Morning (सकाळी ७ ते दुपारी १२)</option>
+                                        <option value="Afternoon (दुपारची वेळ)">Afternoon (दुपारी १२ ते संध्याकाळी ४)</option>
+                                        <option value="Evening (संध्याकाळची वेळ)" selected>Evening (संध्याकाळी ४ ते रात्री ९)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Checkbox options -->
+                                <div class="flex flex-col justify-end space-y-2 py-1">
+                                    <label class="flex items-center gap-2 cursor-pointer text-xs">
+                                        <input type="checkbox" id="form-ladies-opt" class="accent-accent-500 rounded">
+                                        <span>Ladies Special Batch (महिलांसाठी विशेष बॅच)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer text-xs">
+                                        <input type="checkbox" id="form-rto-opt" checked class="accent-accent-500 rounded">
+                                        <span>RTO लायसन्स असिस्टन्स हवे आहे</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-black text-sm py-3 px-4 rounded-xl transition shadow-lg glow-button flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> चौकशी पाठवा / Submit Inquiry
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-16 sm:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-accent-500 font-bold uppercase tracking-wider text-sm">प्रश्नोत्तरे (FAQs)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-primary-900 mt-2 theme-transition">नेहमी विचारले जाणारे प्रश्न</h2>
+                <div class="w-16 h-1 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Accordion Group -->
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(1)" class="w-full bg-slate-50 hover:bg-slate-100/75 p-5 flex justify-between items-center text-left transition focus:outline-none">
+                        <span class="font-extrabold text-slate-900 text-sm sm:text-base">Q. ड्रायव्हिंग टेस्ट देण्यासाठी आरटीओ (RTO) ऑफिसला स्वतः जावे लागते का?</span>
+                        <span class="text-primary-600 shrink-0 ml-3 text-lg theme-transition" id="faq-icon-1"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-1" class="hidden p-5 border-t border-slate-200 text-slate-600 text-xs sm:text-sm leading-relaxed bg-white">
+                        होय, परमनंट ड्रायव्हिंग लायसन्सच्या अंतिम टेस्टसाठी आरटीओ (RTO) ट्रॅकवर प्रत्यक्ष उपस्थित राहावे लागते. परंतु, टेन्शन घेण्याची गरज नाही! टेस्टपूर्वी आम्ही तुम्हाला सर्व ट्रॅक्सची सराव तयारी करून घेऊ. तसेच तिथे आमचे प्रतिनिधी तुम्हाला कागदपत्रे आणि प्रक्रिया सुरळीत पार पाडण्यास मदत करतील.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(2)" class="w-full bg-slate-50 hover:bg-slate-100/75 p-5 flex justify-between items-center text-left transition focus:outline-none">
+                        <span class="font-extrabold text-slate-900 text-sm sm:text-base">Q. मला कार शिकवायला लेडीज इन्स्ट्रक्टर (Vijaya Madam) मिळू शकतात का?</span>
+                        <span class="text-primary-600 shrink-0 ml-3 text-lg theme-transition" id="faq-icon-2"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-2" class="hidden p-5 border-t border-slate-200 text-slate-600 text-xs sm:text-sm leading-relaxed bg-white">
+                        होय, नक्कीच! महिला आणि विद्यार्थिनींच्या सुरक्षिततेसाठी आणि सोयीसाठी आमच्याकडे <strong>विजया मॅडम</strong> यांच्या मार्गदर्शनाखाली स्वतंत्र बॅच आणि ट्रेनिंग सेशन्स उपलब्ध आहेत. यामध्ये अगदी सुरुवातीपासून व न घाबरता स्टेप-बाय-स्टेप कार चालवणे शिकवले जाते.
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(3)" class="w-full bg-slate-50 hover:bg-slate-100/75 p-5 flex justify-between items-center text-left transition focus:outline-none">
+                        <span class="font-extrabold text-slate-900 text-sm sm:text-base">Q. ड्रायव्हिंग शिकताना काही अडचण आली किंवा गाडी बंद पडली तर ट्रेनर ओरडतात का?</span>
+                        <span class="text-primary-600 shrink-0 ml-3 text-lg theme-transition" id="faq-icon-3"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-3" class="hidden p-5 border-t border-slate-200 text-slate-600 text-xs sm:text-sm leading-relaxed bg-white">
+                        बिलकुल नाही! "गाडी बंद पडली तरी ओरडणार नाही" हा आमचा प्रत्येक विद्यार्थ्याला शब्द आहे. आमचे सर्व ट्रेनर्स अत्यंत संयमी आणि शांत स्वभावाचे आहेत. प्रॅक्टिकल दरम्यान गाडी बंद होणे अत्यंत सामान्य आहे, त्यामुळे न डगमगता शिकण्याची सकारात्मक सवय आम्ही लावतो.
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(4)" class="w-full bg-slate-50 hover:bg-slate-100/75 p-5 flex justify-between items-center text-left transition focus:outline-none">
+                        <span class="font-extrabold text-slate-900 text-sm sm:text-base">Q. कोर्सेसची फी हफ्तेवारीने (Installments) भरण्याची सोय आहे का?</span>
+                        <span class="text-primary-600 shrink-0 ml-3 text-lg theme-transition" id="faq-icon-4"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-4" class="hidden p-5 border-t border-slate-200 text-slate-600 text-xs sm:text-sm leading-relaxed bg-white">
+                        होय, आम्ही विद्यार्थ्यांच्या सोयीसाठी सोपे हप्ते (Installments) पर्याय उपलब्ध करून देतो. तुम्ही प्रवेश घेताना काही भाग आणि ट्रेनिंग सुरू असताना उर्वरित फी भरू शकता. अधिक माहितीसाठी प्रवेश घेताना आमच्या टीमशी संपर्क साधू शकता.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 text-sm border-t border-slate-900">
+        <!-- Main Footer Links -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Branding -->
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center space-x-3">
+                        <div class="bg-primary-600 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center theme-transition">
+                            <i class="fa-solid fa-car-side text-xl"></i>
+                        </div>
+                        <span class="text-white text-lg font-black tracking-tight">NARENDRA MOTOR</span>
+                    </a>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Nashik's Most Trusted Driving School - १५+ वर्षांचा अतुट सोबती. सोपे, सुरक्षित आणि टेन्शन-फ्री ड्रायव्हिंग!
+                    </p>
+                    <div class="flex items-center space-x-3 text-slate-500 text-lg">
+                        <a href="#" class="hover:text-primary-500 transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-primary-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-primary-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm">
+                        <li><a href="#home" class="hover:text-white transition">मुख्य पान (Home)</a></li>
+                        <li><a href="#about" class="hover:text-white transition">आमच्याबद्दल (About Us)</a></li>
+                        <li><a href="#courses" class="hover:text-white transition">कोर्सेस आणि फी (Courses)</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition">फी कॅल्क्युलेटर (Calculator)</a></li>
+                        <li><a href="#branches" class="hover:text-white transition">शाखा व मार्ग (Branches)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Branches -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-sm mb-4">Our Locations (शाखा)</h4>
+                    <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                        <div class="space-y-1">
+                            <span class="block font-bold text-slate-300">📍 पंचवटी मुख्य शाखा:</span>
+                            <p class="text-slate-500">शॉप नं १३, मनोदय सोसायटी, गणेश वाडी रोड, पोस्ट ऑफिसच्या समोर, पंचवटी, नाशिक - ४२२००३</p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block font-bold text-slate-300">📍 आडगाव शिवार शाखा:</span>
+                            <p class="text-slate-500">शॉप नं ६, हायलँड टॉवर, जत्रा हॉटेल जवळ, नांदूर नाका लिंक रोड, आडगाव शिवार, नाशिक - ४२२००३</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Utility Bar -->
+        <div class="border-t border-slate-900 py-6 px-4 bg-slate-950/50">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600 text-center">
+                <p>&copy; 2026 Narendra Motor Driving School. सर्वाधिकार सुरक्षित. Developed for Nashik students.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:underline">प्रायव्हसी पॉलिसी</a>
+                    <span>|</span>
+                    <a href="#" class="hover:underline">नियम आणि अटी</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS INQUIRY CONFIRMATION MODAL -->
+    <div id="success-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 hidden transition-all duration-300">
+        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-100 relative animate-fadeIn">
+            <!-- Close Button -->
+            <button onclick="closeSuccessModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Success Content -->
+            <div class="text-center space-y-4">
+                <div class="bg-green-100 text-green-600 w-16 h-16 rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                
+                <h3 class="text-xl sm:text-2xl font-black text-slate-950">धन्यवाद, चौकशी यशस्वी! 🎉</h3>
+                
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed" id="success-modal-msg">
+                    तुमचा फॉर्म आमच्यापर्यंत पोहोचला आहे. नरेंद्र / विजया माळी सर लवकरच तुमच्याशी संपर्क साधतील.
+                </p>
+
+                <div class="bg-slate-50 border border-slate-200/60 p-4 rounded-2xl text-left text-xs sm:text-sm space-y-2">
+                    <div><span class="text-slate-400">नाव:</span> <strong id="modal-resp-name" class="text-slate-800">Rahul</strong></div>
+                    <div><span class="text-slate-400">मोबाईल:</span> <strong id="modal-resp-phone" class="text-slate-800">98504XXXXX</strong></div>
+                    <div><span class="text-slate-400">निवडलेला कोर्स:</span> <strong id="modal-resp-course" class="text-slate-800">Car & Bike (Combo)</strong></div>
+                    <div><span class="text-slate-400">निवडलेली शाखा:</span> <strong id="modal-resp-branch" class="text-slate-800">Panchvati</strong></div>
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2">
+                    <button onclick="closeSuccessModal()" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-bold py-3 px-4 rounded-xl transition text-sm theme-transition">
+                        ठीक आहे / Ok
+                    </button>
+                    <a href="https://wa.me/919850488139?text=Hello%20Narendra%20Motor%20Driving%20School,%20I%20just%20submitted%20an%20inquiry." target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Chat On WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Theme Panel UI Drawer Toggle
+        function toggleThemePanel() {
+            const panel = document.getElementById('theme-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Apply Color Theme Dynamic Styling Handler
+        function applyTheme(themeKey) {
+            const body = document.body;
+            
+            // Remove previous theme classes
+            body.classList.remove('theme-classic', 'theme-saffron', 'theme-green', 'theme-royal', 'theme-cyber');
+            
+            // Add current theme class
+            body.classList.add(`theme-${themeKey}`);
+            
+            // Save choice in localStorage
+            localStorage.setItem('narendra-driving-theme', themeKey);
+
+            // Update Checkmark Icons in UI Settings panel
+            const checkIcons = document.querySelectorAll('.check-icon');
+            checkIcons.forEach(icon => icon.classList.add('hidden'));
+
+            const activeCheck = document.getElementById(`check-${themeKey}`);
+            if (activeCheck) {
+                activeCheck.classList.remove('hidden');
+            }
+        }
+
+        // Branch Data Configuration Map
+        const branches = {
+            panchvati: {
+                title: "Panchvati Main Branch (पंचवटी मुख्य शाखा)",
+                landmark: "शॉप नं १३, मनोदय सोसायटी, गणेश वाडी रोड, पोस्ट ऑफिसच्या समोर, पंचवटी, नाशिक - ४२२००३",
+                addressText: "शॉप नं १३, मनोदय सोसायटी, गणेश वाडी रोड, पोस्ट ऑफिसच्या समोर, पंचवटी, नाशिक - ४२२००३",
+                contact: "098504 88139 / 09422288139",
+                guide: "पंचवटी पोस्ट ऑफिसच्या अगदी समोर, गणेश वाडी रस्त्यावर.",
+                directionsUrl: "https://maps.google.com/?q=Panchvati+Post+Office+Ganesh+Wadi+Nashik",
+                mapImg: "https://placehold.co/600x400/1e3a8a/ffffff?text=Narendra+Driving+School+Panchvati+Map"
+            },
+            adgaon: {
+                title: "Adgaon Shivar / Jatra Hotel Branch (जत्रा हॉटेल शाखा)",
+                landmark: "शॉप नं ६, हायलँड टॉवर, जत्रा हॉटेल जवळ, नांदूर नाका लिंक रोड, आडगाव शिवार, नाशिक, महाराष्ट्र ४२२००३",
+                addressText: "शॉप नं ६, हायलँड टॉवर, जत्रा हॉटेल जवळ, नांदूर नाका लिंक रोड, आडगाव शिवार, नाशिक, महाराष्ट्र ४२२००३",
+                contact: "098504 88139 / 09422288139",
+                guide: "जत्रा हॉटेल सर्कल जवळ, नांदूर नाका लिंक रोड.",
+                directionsUrl: "https://maps.google.com/?q=Jatra+Hotel+Nandur+Naka+Link+Road+Nashik",
+                mapImg: "https://placehold.co/600x400/ea580c/ffffff?text=Narendra+Driving+School+Jatra+Hotel+Map"
+            }
+        };
+
+        // Window Onload Initialization
+        window.onload = function() {
+            // Check for saved color theme preferences on load
+            const savedTheme = localStorage.getItem('narendra-driving-theme') || 'classic';
+            applyTheme(savedTheme);
+
+            // Render first branch initially
+            switchBranch('panchvati');
+            // Calculate default package quote
+            calculateQuote();
+            
+            // Set up scroll listener for progress bar
+            window.addEventListener('scroll', () => {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('scroll-progress').style.width = scrolled + '%';
+            });
+        };
+
+        // Responsive Mobile Menu Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-2xl";
+            }
+        });
+
+        // Close menu when clicking link option
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            });
+        });
+
+        // Interactive Branch Switch Logic
+        function switchBranch(key) {
+            const b = branches[key];
+            const btnPanchvati = document.getElementById('btn-branch-panchvati');
+            const btnAdgaon = document.getElementById('btn-branch-adgaon');
+            
+            // Update Active Buttons styles
+            if (key === 'panchvati') {
+                btnPanchvati.className = "px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 bg-primary-700 text-white shadow-md theme-transition";
+                btnAdgaon.className = "px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 text-slate-600 hover:text-primary-700";
+            } else {
+                btnAdgaon.className = "px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 bg-primary-700 text-white shadow-md theme-transition";
+                btnPanchvati.className = "px-5 py-3 text-xs sm:text-sm font-black rounded-xl transition-all duration-300 text-slate-600 hover:text-primary-700";
+            }
+
+            // Update content panel with layout templates
+            const container = document.getElementById('branch-info-content');
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <span class="inline-block bg-primary-100 text-primary-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot"></i> निवडलेली शाखा:</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-primary-900 theme-transition">${b.title}</h3>
+                    <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">${b.addressText}</p>
+                    <div class="border-t border-slate-200/60 pt-4 space-y-2">
+                        <span class="block text-xs font-bold text-slate-400 uppercase">संपर्क मोबाईल नंबर:</span>
+                        <div class="flex gap-4">
+                            <a href="tel:09850488139" class="text-base font-black text-slate-900 hover:text-primary-700"><i class="fa-solid fa-phone mr-1.5 text-accent-500"></i>098504 88139</a>
+                            <a href="tel:09422288139" class="text-base font-black text-slate-900 hover:text-primary-700"><i class="fa-solid fa-phone mr-1.5 text-accent-500"></i>094222 88139</a>
+                        </div>
+                    </div>
+                    <div class="bg-slate-100/50 p-4 rounded-xl border border-slate-200/40 text-xs text-slate-600">
+                        📍 <strong>मार्गदर्शक Landmark:</strong> ${b.guide}
+                    </div>
+                </div>
+            `;
+
+            // Update Map Visual Elements
+            document.getElementById('map-landmark-text').innerText = b.guide;
+            document.getElementById('map-directions-btn').setAttribute('href', b.directionsUrl);
+            document.getElementById('map-container').firstElementChild.style.backgroundImage = `url('${b.mapImg}')`;
+        }
+
+        // Live Dynamic Quotation Calculator Function
+        function calculateQuote() {
+            const baseVal = parseFloat(document.getElementById('calc-course').value);
+            
+            // Collect selected radio input values safely
+            const rtoInclusions = document.getElementsByName('calc-license');
+            let rtoVal = 0;
+            for(let opt of rtoInclusions) {
+                if(opt.checked) {
+                    rtoVal = parseFloat(opt.value);
+                    break;
+                }
+            }
+
+            const batchInclusions = document.getElementsByName('calc-batch');
+            let batchVal = 0;
+            for(let opt of batchInclusions) {
+                if(opt.checked) {
+                    batchVal = parseFloat(opt.value);
+                    break;
+                }
+            }
+
+            // Calculation Sum
+            const totalSum = baseVal + rtoVal + batchVal;
+            document.getElementById('calc-total').innerText = "₹" + totalSum.toLocaleString('en-IN');
+        }
+
+        // Apply Configured Settings on Quick Quote Selection to Inquiry Form
+        function applyCalculatedPackage() {
+            const courseSelect = document.getElementById('calc-course');
+            const selectedCourseName = courseSelect.options[courseSelect.selectedIndex].getAttribute('data-name');
+            
+            // Transfer selections into Form Inputs
+            document.getElementById('form-course').value = selectedCourseName.includes("LMV") ? "LMV Car Training 🚗" :
+                                                           selectedCourseName.includes("Two-Wheeler") ? "Two-Wheeler (Bike & Scooty)" :
+                                                           selectedCourseName.includes("Combo") ? "Combo (Car + Bike/Scooty)" : "Heavy Vehicle Commercial";
+
+            // Transfer Ladies Special Batch opt check
+            const batchInclusions = document.getElementsByName('calc-batch');
+            let isLadiesSelected = false;
+            for(let opt of batchInclusions) {
+                if(opt.checked && opt.value === "500") {
+                    isLadiesSelected = true;
+                }
+            }
+            document.getElementById('form-ladies-opt').checked = isLadiesSelected;
+
+            // Transfer License Inclusion check
+            const rtoInclusions = document.getElementsByName('calc-license');
+            let isRtoSelected = false;
+            for(let opt of rtoInclusions) {
+                if(opt.checked && opt.value === "1500") {
+                    isRtoSelected = true;
+                }
+            }
+            document.getElementById('form-rto-opt').checked = isRtoSelected;
+
+            // Scroll Smooth to form block
+            const formSection = document.getElementById('inquiry-form-section');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Highlight form section wrapper to visually assist
+            const formCard = formSection.querySelector('.bg-slate-800');
+            formCard.classList.add('ring-4', 'ring-accent-500/50');
+            setTimeout(() => {
+                formCard.classList.remove('ring-4', 'ring-accent-500/50');
+            }, 2500);
+        }
+
+        // Select specific course option from regular cards & Scroll down
+        function selectCourseAndHighlight(courseVal) {
+            document.getElementById('form-course').value = courseVal;
+            const formSection = document.getElementById('inquiry-form-section');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Apply Select Ladies special configurations
+        function selectLadiesSpecial() {
+            document.getElementById('form-ladies-opt').checked = true;
+            document.getElementById('form-course').value = "LMV Car Training 🚗"; // Default car
+            const formSection = document.getElementById('inquiry-form-section');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Quick Form Submissions
+        function handleInquirySubmit(event) {
+            event.preventDefault(); // Stop standard redirect/refresh
+            
+            const nameVal = document.getElementById('form-name').value;
+            const phoneVal = document.getElementById('form-phone').value;
+            const branchVal = document.getElementById('form-branch').value;
+            const courseVal = document.getElementById('form-course').value;
+
+            // Assign values to Success dialog content modal
+            document.getElementById('modal-resp-name').innerText = nameVal;
+            document.getElementById('modal-resp-phone').innerText = phoneVal;
+            document.getElementById('modal-resp-course').innerText = courseVal;
+            document.getElementById('modal-resp-branch').innerText = branchVal;
+
+            // Present modal backdrop overlay
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+
+            // Reset Form Values safely
+            document.getElementById('driving-school-form').reset();
+        }
+
+        // Close Success Modal
+        function closeSuccessModal() {
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // FAQ Toggle collapse accordion control
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            if(ans.classList.contains('hidden')) {
+                // Open dynamic panel
+                ans.classList.remove('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-chevron-up"></i>`;
+                ans.parentElement.classList.add('border-primary-500', 'ring-1', 'ring-primary-500/30');
+            } else {
+                // Close dynamic panel
+                ans.classList.add('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-chevron-down"></i>`;
+                ans.parentElement.classList.remove('border-primary-500', 'ring-1', 'ring-primary-500/30');
+            }
+        }
+    </script>
+</body>
+</html>
